@@ -1517,6 +1517,9 @@
     .filter-tab-btn[data-filter-key="aicampus"]:hover { border-color: var(--c-indigo); color: var(--c-indigo); background: var(--c-indigo-bg); }
     .filter-tab-btn[data-filter-key="aicampus"].active { background: var(--c-indigo); border-color: var(--c-indigo); color: #FFFFFF; }
 
+    .filter-tab-btn[data-filter-key="employment"]:hover { border-color: var(--c-rose); color: var(--c-rose); background: var(--c-rose-bg); }
+    .filter-tab-btn[data-filter-key="employment"].active { background: var(--c-rose); border-color: var(--c-rose); color: #FFFFFF; }
+
     .filter-status-row {
       display: flex;
       align-items: center;
@@ -1711,6 +1714,13 @@
       background: var(--c-pink-bg);
       color: #BE185D;
       border: 1px solid var(--c-pink-bd);
+    }
+
+    /* 채용연계형 강조 태그 */
+    .benefit-tag.tag-employment {
+      background: var(--c-rose-bg);
+      color: #BE123C;
+      border: 1px solid var(--c-rose-bd);
     }
 
     .course-title {
@@ -2985,6 +2995,7 @@
           <button type="button" class="filter-tab-btn" data-filter-key="online">🏠 온라인교육</button>
           <button type="button" class="filter-tab-btn" data-filter-key="sesac">🌱 SeSAC</button>
           <button type="button" class="filter-tab-btn" data-filter-key="aicampus">🏛️ AI캠퍼스</button>
+          <button type="button" class="filter-tab-btn" data-filter-key="employment">🤝 채용연계형</button>
         </div>
         <div class="filter-status-row">
           <span>개강일 빠른순 자동 정렬</span>
@@ -3393,6 +3404,7 @@
       const isOffline = /오프라인|대면|집체|출석|기숙사/i.test(deliveryWithoutNonFace) || !isOnline;
       const isSesac = /SeSAC|새싹/i.test(`${type} ${summary}`);
       const isAiCampus = /AI캠퍼스|AI 캠퍼스/i.test(`${type} ${summary}`);
+      const isEmployment = /채용연계|채용 연계|채용확정|채용약정|인턴십/i.test(combined);
 
       const isNoCard = combined.includes("미사용");
       const isDorm = combined.includes("기숙사");
@@ -3410,8 +3422,10 @@
       if (isOnline) filterKeys.push("online");
       if (isSesac) filterKeys.push("sesac");
       if (isAiCampus) filterKeys.push("aicampus");
+      if (isEmployment) filterKeys.push("employment");
 
       const tagsHtml = [];
+      if (isEmployment) tagsHtml.push(`<span class="benefit-tag tag-employment">🤝 채용연계형</span>`);
       if (isSandaeteuk) tagsHtml.push(`<span class="benefit-tag tag-sandaeteuk">🚩 산대특</span>`);
       if (isFree) tagsHtml.push(`<span class="benefit-tag tag-free">✨ 자비부담 0원 (전액무료)</span>`);
       if (isNoCard) tagsHtml.push(`<span class="benefit-tag tag-nocard">💳 내일배움카드 미사용</span>`);
