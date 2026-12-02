@@ -115,12 +115,22 @@
       letter-spacing: -0.01em;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
-      padding-bottom: 80px;
+      padding-bottom: 84px;
     }
 
     .num {
       font-family: 'JetBrains Mono', 'Noto Sans KR', monospace;
       font-variant-numeric: tabular-nums;
+    }
+
+    /* [1번 개선] 검색어 실시간 하이라이트 형광펜 스타일 */
+    mark.search-hl {
+      background-color: #FEF08A;
+      color: #0F172A;
+      padding: 1px 4px;
+      border-radius: 4px;
+      font-weight: 800;
+      box-shadow: inset 0 -1px 0 #FACC15;
     }
 
     /* 배경 은은한 도트 패턴 */
@@ -134,7 +144,7 @@
       background-size: 24px 24px;
     }
 
-    /* 상단 헤더 & 네비게이션 바 (하단 멀티컬러 일자 포인트 라인 유지) */
+    /* 상단 헤더 & 네비게이션 바 */
     header {
       position: sticky;
       top: 0;
@@ -247,10 +257,10 @@
       z-index: 10;
       max-width: 1040px;
       margin: 0 auto;
-      padding: 40px 20px 64px;
+      padding: 36px 20px 64px;
     }
 
-    /* 최상단 핵심 혜택 요약 배너 (밝은 파스텔 블루 배경) */
+    /* 최상단 핵심 혜택 요약 배너 */
     .hero-benefit-banner {
       background: #EFF6FF;
       border: 1px solid #BFDBFE;
@@ -301,35 +311,11 @@
       box-shadow: 0 2px 5px rgba(15, 23, 42, 0.03);
     }
 
-    .hero-pill:nth-child(1) {
-      background: var(--c-emerald-bg);
-      border-color: var(--c-emerald-bd);
-      color: #047857;
-    }
-
-    .hero-pill:nth-child(2) {
-      background: var(--c-amber-bg);
-      border-color: var(--c-amber-bd);
-      color: #B45309;
-    }
-
-    .hero-pill:nth-child(3) {
-      background: var(--c-sky-bg);
-      border-color: var(--c-sky-bd);
-      color: #0369A1;
-    }
-
-    .hero-pill:nth-child(4) {
-      background: var(--c-violet-bg);
-      border-color: var(--c-violet-bd);
-      color: #6D28D9;
-    }
-
-    .hero-pill:nth-child(5) {
-      background: var(--c-orange-bg);
-      border-color: var(--c-orange-bd);
-      color: #C2410C;
-    }
+    .hero-pill:nth-child(1) { background: var(--c-emerald-bg); border-color: var(--c-emerald-bd); color: #047857; }
+    .hero-pill:nth-child(2) { background: var(--c-amber-bg); border-color: var(--c-amber-bd); color: #B45309; }
+    .hero-pill:nth-child(3) { background: var(--c-sky-bg); border-color: var(--c-sky-bd); color: #0369A1; }
+    .hero-pill:nth-child(4) { background: var(--c-violet-bg); border-color: var(--c-violet-bd); color: #6D28D9; }
+    .hero-pill:nth-child(5) { background: var(--c-orange-bg); border-color: var(--c-orange-bd); color: #C2410C; }
 
     .hero-benefit-title {
       font-size: clamp(1.3rem, 2.5vw, 1.75rem);
@@ -376,29 +362,10 @@
       flex-shrink: 0;
     }
 
-    .hero-visual-icon.ic-free {
-      background: var(--c-emerald-bg);
-      color: var(--c-emerald);
-      border: 1px solid var(--c-emerald-bd);
-    }
-
-    .hero-visual-icon.ic-allowance {
-      background: var(--c-amber-bg);
-      color: var(--c-amber);
-      border: 1px solid var(--c-amber-bd);
-    }
-
-    .hero-visual-icon.ic-gear {
-      background: var(--c-sky-bg);
-      color: var(--c-sky);
-      border: 1px solid var(--c-sky-bd);
-    }
-
-    .hero-visual-icon.ic-job {
-      background: var(--c-violet-bg);
-      color: var(--c-violet);
-      border: 1px solid var(--c-violet-bd);
-    }
+    .hero-visual-icon.ic-free { background: var(--c-emerald-bg); color: var(--c-emerald); border: 1px solid var(--c-emerald-bd); }
+    .hero-visual-icon.ic-allowance { background: var(--c-amber-bg); color: var(--c-amber); border: 1px solid var(--c-amber-bd); }
+    .hero-visual-icon.ic-gear { background: var(--c-sky-bg); color: var(--c-sky); border: 1px solid var(--c-sky-bd); }
+    .hero-visual-icon.ic-job { background: var(--c-violet-bg); color: var(--c-violet); border: 1px solid var(--c-violet-bd); }
 
     .hero-visual-text {
       display: flex;
@@ -515,6 +482,11 @@
     @keyframes pulseExtra {
       0%, 100% { box-shadow: 0 0 0 0 rgba(124, 58, 237, 0.22); }
       50% { box-shadow: 0 0 0 5px rgba(124, 58, 237, 0); }
+    }
+
+    /* 섹션 스크롤 여백 */
+    #courses-list-section {
+      scroll-margin-top: 88px;
     }
 
     /* 고민 섹션 카드 */
@@ -676,7 +648,6 @@
       transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    /* 슬라이드 카드 상단 단일 멀티컬러 포인트 */
     .ongoing-card:nth-child(5n+1) { border-top-color: var(--c-blue); }
     .ongoing-card:nth-child(5n+2) { border-top-color: var(--c-violet); }
     .ongoing-card:nth-child(5n+3) { border-top-color: var(--c-emerald); }
@@ -749,7 +720,7 @@
       text-align: right;
     }
 
-    /* ★ 진행중인 부트캠프 하단 한눈에 보는 리스트 영역 (단일 멀티컬러 날짜 뱃지) ★ */
+    /* 진행중인 부트캠프 하단 한눈에 보는 리스트 영역 */
     .ongoing-quick-list-wrap {
       margin-top: 26px;
       padding-top: 24px;
@@ -942,7 +913,6 @@
       margin-top: 2px;
     }
 
-    /* 고민 번호 단일 멀티컬러 */
     .concern-list li:nth-child(1) .concern-num { background: var(--c-blue); }
     .concern-list li:nth-child(2) .concern-num { background: var(--c-violet); }
     .concern-list li:nth-child(3) .concern-num { background: var(--c-teal); }
@@ -971,7 +941,7 @@
       word-break: keep-all;
     }
 
-    /* 상담신청 섹션 (밝은 파스텔 라벤더 배경) */
+    /* 상담신청 섹션 */
     .consult-box {
       background: #F5F3FF;
       border: 1px solid #DDD6FE;
@@ -1129,17 +1099,8 @@
       gap: 4px;
     }
 
-    .form-label .req {
-      color: var(--c-violet);
-      font-size: 12px;
-      font-weight: 800;
-    }
-
-    .form-label .opt {
-      color: var(--text-muted);
-      font-size: 12px;
-      font-weight: 600;
-    }
+    .form-label .req { color: var(--c-violet); font-size: 12px; font-weight: 800; }
+    .form-label .opt { color: var(--text-muted); font-size: 12px; font-weight: 600; }
 
     .form-input,
     .form-textarea {
@@ -1347,14 +1308,8 @@
     }
 
     @keyframes modalFadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(12px) scale(0.98);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      from { opacity: 0; transform: translateY(12px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .privacy-modal-header {
@@ -1429,10 +1384,6 @@
     }
 
     /* 과정 목록 타이틀 및 조건별 필터 바 */
-    #courses-list-section {
-      scroll-margin-top: 88px;
-    }
-
     .list-heading {
       width: 100%;
       text-align: center;
@@ -1679,49 +1630,13 @@
       line-height: 1.2;
     }
 
-    .benefit-tag.tag-free {
-      background: var(--c-emerald-bg);
-      color: #047857;
-      border: 1px solid var(--c-emerald-bd);
-    }
-
-    .benefit-tag.tag-nocard {
-      background: var(--c-sky-bg);
-      color: #0369A1;
-      border: 1px solid var(--c-sky-bd);
-    }
-
-    .benefit-tag.tag-dorm {
-      background: var(--c-violet-bg);
-      color: #6D28D9;
-      border: 1px solid var(--c-violet-bd);
-    }
-
-    .benefit-tag.tag-online {
-      background: var(--c-amber-bg);
-      color: #B45309;
-      border: 1px solid var(--c-amber-bd);
-    }
-
-    .benefit-tag.tag-kdt {
-      background: var(--c-indigo-bg);
-      color: #4338CA;
-      border: 1px solid var(--c-indigo-bd);
-    }
-
-    /* 다른 혜택 태그들과 조화로운 파스텔 핑크 톤의 산대특 태그 */
-    .benefit-tag.tag-sandaeteuk {
-      background: var(--c-pink-bg);
-      color: #BE185D;
-      border: 1px solid var(--c-pink-bd);
-    }
-
-    /* 채용연계형 강조 태그 */
-    .benefit-tag.tag-employment {
-      background: var(--c-rose-bg);
-      color: #BE123C;
-      border: 1px solid var(--c-rose-bd);
-    }
+    .benefit-tag.tag-free { background: var(--c-emerald-bg); color: #047857; border: 1px solid var(--c-emerald-bd); }
+    .benefit-tag.tag-nocard { background: var(--c-sky-bg); color: #0369A1; border: 1px solid var(--c-sky-bd); }
+    .benefit-tag.tag-dorm { background: var(--c-violet-bg); color: #6D28D9; border: 1px solid var(--c-violet-bd); }
+    .benefit-tag.tag-online { background: var(--c-amber-bg); color: #B45309; border: 1px solid var(--c-amber-bd); }
+    .benefit-tag.tag-kdt { background: var(--c-indigo-bg); color: #4338CA; border: 1px solid var(--c-indigo-bd); }
+    .benefit-tag.tag-sandaeteuk { background: var(--c-pink-bg); color: #BE185D; border: 1px solid var(--c-pink-bd); }
+    .benefit-tag.tag-employment { background: var(--c-rose-bg); color: #BE123C; border: 1px solid var(--c-rose-bd); }
 
     .course-title {
       font-size: 22px;
@@ -1791,20 +1706,9 @@
       font-weight: 600;
     }
 
-    .spec-row dd.strong-white {
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    .spec-row dd.strong-accent {
-      font-weight: 800;
-      color: var(--c-blue);
-    }
-
-    .spec-row dd.strong-free {
-      font-weight: 900;
-      color: var(--c-emerald);
-    }
+    .spec-row dd.strong-white { font-weight: 800; color: var(--text); }
+    .spec-row dd.strong-accent { font-weight: 800; color: var(--c-blue); }
+    .spec-row dd.strong-free { font-weight: 900; color: var(--c-emerald); }
 
     .course-footer {
       padding-top: 20px;
@@ -1877,7 +1781,6 @@
       flex-shrink: 0;
     }
 
-    /* FAQ Q1~Q6 단일 멀티컬러 뱃지 */
     .faq-item:nth-child(1) .faq-q-badge { background: var(--c-blue-bg); color: var(--c-blue); }
     .faq-item:nth-child(2) .faq-q-badge { background: var(--c-violet-bg); color: var(--c-violet); }
     .faq-item:nth-child(3) .faq-q-badge { background: var(--c-emerald-bg); color: var(--c-emerald); }
@@ -1907,7 +1810,7 @@
       word-break: keep-all;
     }
 
-    /* 홈페이지(커리큘럼) 버튼 - 단일 로열 블루 */
+    /* 홈페이지(커리큘럼) 버튼 */
     .detail-btn {
       display: inline-flex;
       align-items: center;
@@ -1931,7 +1834,7 @@
       transform: translateY(-1px);
     }
 
-    /* 지원접수 버튼 - 단일 에메랄드 그린 */
+    /* 지원접수 버튼 */
     .apply-btn {
       display: inline-flex;
       align-items: center;
@@ -2028,9 +1931,7 @@
     }
 
     @keyframes spinLoader {
-      to {
-        transform: rotate(360deg);
-      }
+      to { transform: rotate(360deg); }
     }
 
     /* 하단 고정 플로팅 상담 바 */
@@ -2042,7 +1943,7 @@
       z-index: 40;
       width: fit-content;
       max-width: calc(100% - 24px);
-      background: rgba(15, 23, 42, 0.72);
+      background: rgba(15, 23, 42, 0.78);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       border: 1px solid rgba(255, 255, 255, 0.22);
@@ -2160,96 +2061,37 @@
       color: var(--text-muted);
     }
 
-    .footer-left {
-      text-align: left;
-    }
-
-    .footer-brand {
-      font-size: 14.5px;
-      font-weight: 800;
-      color: var(--text);
-      margin-bottom: 4px;
-    }
-
-    .footer-manager {
-      color: var(--text-secondary);
-      font-weight: 600;
-    }
-
-    .footer-right {
-      text-align: right;
-      color: var(--text-muted);
-    }
+    .footer-left { text-align: left; }
+    .footer-brand { font-size: 14.5px; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+    .footer-manager { color: var(--text-secondary); font-weight: 600; }
+    .footer-right { text-align: right; color: var(--text-muted); }
 
     /* 태블릿 & 중간 화면 대응 */
     @media (max-width: 960px) {
-      .top-nav {
-        justify-content: flex-start;
-      }
-      .filter-tabs {
-        flex-wrap: wrap;
-      }
-      .consult-box {
-        grid-template-columns: 1fr;
-        padding: 32px 24px;
-        gap: 28px;
-      }
-      .hero-benefit-banner {
-        padding: 24px 22px;
-      }
-      .hero-top-row {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-      .hero-visual-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .hero-benefit-cta {
-        width: 100%;
-      }
-      .hero-cta-primary {
-        width: 100%;
-      }
+      .top-nav { justify-content: flex-start; }
+      .filter-tabs { flex-wrap: wrap; }
+      .consult-box { grid-template-columns: 1fr; padding: 32px 24px; gap: 28px; }
+      .hero-benefit-banner { padding: 24px 22px; }
+      .hero-top-row { flex-direction: column; align-items: flex-start; }
+      .hero-visual-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-benefit-cta { width: 100%; }
+      .hero-cta-primary { width: 100%; }
     }
 
     @media (max-width: 768px) {
-      .ongoing-slider-track {
-        grid-auto-columns: calc((100% - 16px) / 2);
-      }
-      .spec-list {
-        grid-template-columns: 1fr;
-      }
-      .ongoing-quick-list-head {
-        grid-template-columns: 145px minmax(0, 1fr) 150px;
-        gap: 10px;
-        padding: 10px 14px;
-      }
-      .ongoing-quick-item {
-        grid-template-columns: 145px minmax(0, 1fr) 150px;
-        gap: 10px;
-        padding: 12px 14px;
-      }
+      .ongoing-slider-track { grid-auto-columns: calc((100% - 16px) / 2); }
+      .spec-list { grid-template-columns: 1fr; }
+      .ongoing-quick-list-head { grid-template-columns: 145px minmax(0, 1fr) 150px; gap: 10px; padding: 10px 14px; }
+      .ongoing-quick-item { grid-template-columns: 145px minmax(0, 1fr) 150px; gap: 10px; padding: 12px 14px; }
     }
 
     /* 모바일 화면 최적화 */
     @media (max-width: 640px) {
-      body {
-        padding-bottom: 72px;
-      }
-      .header-inner {
-        padding: 10px 14px;
-      }
-      .top-nav {
-        justify-content: flex-start;
-        gap: 6px;
-      }
-      .top-nav-btn {
-        padding: 7px 12px;
-        font-size: 12px;
-      }
-      main {
-        padding: 20px 14px 48px;
-      }
+      body { padding-bottom: 72px; }
+      .header-inner { padding: 10px 14px; }
+      .top-nav { justify-content: flex-start; gap: 6px; }
+      .top-nav-btn { padding: 7px 12px; font-size: 12px; }
+      main { padding: 20px 14px 48px; }
       .editorial-box,
       .ongoing-section,
       .course-card,
@@ -2265,74 +2107,30 @@
         margin-bottom: 24px;
         gap: 16px;
       }
-      .hero-benefit-title {
-        font-size: 1.2rem;
-      }
-      .hero-visual-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 8px;
-      }
-      .hero-visual-card {
-        padding: 12px 10px;
-        gap: 9px;
-        border-radius: 13px;
-      }
-      .hero-visual-icon {
-        width: 36px;
-        height: 36px;
-        border-radius: 10px;
-      }
-      .hero-visual-label {
-        font-size: 10.5px;
-      }
-      .hero-visual-value {
-        font-size: 13px;
-      }
+      .hero-benefit-title { font-size: 1.2rem; }
+      .hero-visual-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .hero-visual-card { padding: 12px 10px; gap: 9px; border-radius: 13px; }
+      .hero-visual-icon { width: 36px; height: 36px; border-radius: 10px; }
+      .hero-visual-label { font-size: 10.5px; }
+      .hero-visual-value { font-size: 13px; }
       .form-input,
       .form-textarea,
-      .course-search-input {
-        font-size: 16px;
-      }
+      .course-search-input { font-size: 16px; }
       .title-block,
       .ongoing-header,
       .list-heading {
         padding-bottom: 18px;
         margin-bottom: 20px;
       }
-      .section-main-title {
-        font-size: 1.4rem;
-        line-height: 1.36;
-      }
-      .accent-bar {
-        width: 48px;
-        height: 4px;
-        margin-top: 14px;
-      }
-      .ongoing-controls-bar {
-        margin-bottom: 12px;
-      }
-      .ongoing-guide-text {
-        font-size: 12px;
-      }
-      .ongoing-nav-btn {
-        width: 34px;
-        height: 34px;
-        font-size: 17px;
-      }
-      .ongoing-slider-track {
-        grid-auto-columns: 100%;
-      }
-      .ongoing-card {
-        min-height: 185px;
-        padding: 18px;
-      }
-      .ongoing-quick-list-head {
-        display: none;
-      }
-      .ongoing-quick-list {
-        border-top: 1px solid var(--border);
-        border-radius: 12px;
-      }
+      .section-main-title { font-size: 1.4rem; line-height: 1.36; }
+      .accent-bar { width: 48px; height: 4px; margin-top: 14px; }
+      .ongoing-controls-bar { margin-bottom: 12px; }
+      .ongoing-guide-text { font-size: 12px; }
+      .ongoing-nav-btn { width: 34px; height: 34px; font-size: 17px; }
+      .ongoing-slider-track { grid-auto-columns: 100%; }
+      .ongoing-card { min-height: 185px; padding: 18px; }
+      .ongoing-quick-list-head { display: none; }
+      .ongoing-quick-list { border-top: 1px solid var(--border); border-radius: 12px; }
       .ongoing-quick-item {
         grid-template-columns: 1fr;
         justify-items: start;
@@ -2340,27 +2138,11 @@
         gap: 6px;
         padding: 14px;
       }
-      .ongoing-quick-date {
-        font-size: 11.5px;
-        padding: 3px 8px;
-      }
-      .ongoing-quick-loc {
-        font-size: 12px;
-      }
-      .ongoing-quick-name {
-        font-size: 13.5px;
-        -webkit-line-clamp: 2;
-      }
-      .concern-guide {
-        font-size: 12.5px;
-        margin-top: -6px;
-        margin-bottom: 16px;
-        line-height: 1.45;
-      }
-      .concern-list {
-        gap: 8px;
-        margin-bottom: 22px;
-      }
+      .ongoing-quick-date { font-size: 11.5px; padding: 3px 8px; }
+      .ongoing-quick-loc { font-size: 12px; }
+      .ongoing-quick-name { font-size: 13.5px; -webkit-line-clamp: 2; }
+      .concern-guide { font-size: 12.5px; margin-top: -6px; margin-bottom: 16px; line-height: 1.45; }
+      .concern-list { gap: 8px; margin-bottom: 22px; }
       .concern-list li {
         flex-direction: column;
         align-items: flex-start;
@@ -2369,94 +2151,61 @@
         font-size: 14px;
         line-height: 1.45;
       }
-      .concern-action-tag {
-        align-self: flex-end;
-        font-size: 11.5px;
-        padding: 4px 10px;
-      }
-      .concern-closing {
-        font-size: 14.5px;
-        line-height: 1.5;
-      }
-      .consult-box {
-        padding: 24px 16px;
-        margin-bottom: 40px;
-        gap: 22px;
-      }
-      .consult-category-grid {
-        gap: 10px;
-      }
-      .consult-cat-card {
-        padding: 14px 14px;
-      }
-      .consult-cat-icon {
-        width: 34px;
-        height: 34px;
-        font-size: 17px;
-      }
-      .consult-cat-name {
-        font-size: 15px;
-      }
-      .consult-title {
-        font-size: 1.4rem;
-        margin-bottom: 8px;
-      }
-      .consult-left-top-title {
-        font-size: 1.35rem;
-        padding-bottom: 14px;
-      }
-      .consult-right {
-        padding: 22px 16px;
-        border-radius: 16px;
-      }
-      .form-row-2col {
-        grid-template-columns: 1fr;
-        gap: 14px;
-      }
-      .filter-tabs {
-        flex-wrap: wrap;
-        gap: 6px;
-      }
-      .filter-tab-btn {
-        padding: 8px 12px;
-        font-size: 12px;
-      }
-      .filter-status-row {
-        font-size: 12px;
-      }
-      .course-list {
-        gap: 20px;
-      }
-      .course-meta {
-        font-size: 11.5px;
-        gap: 6px;
-      }
-      .course-meta .start-badge {
-        font-size: 11.5px;
-      }
-      .benefit-tags-row {
-        gap: 6px;
-      }
-      .benefit-tag {
-        font-size: 11px;
-        padding: 4px 9px;
-      }
-      .course-title {
-        font-size: 17.5px;
-        padding-bottom: 16px;
-        margin-bottom: 16px;
-      }
+      .concern-action-tag { align-self: flex-end; font-size: 11.5px; padding: 4px 10px; }
+      .concern-closing { font-size: 14.5px; line-height: 1.5; }
+      .consult-box { padding: 24px 16px; margin-bottom: 40px; gap: 22px; }
+      .consult-category-grid { gap: 10px; }
+      .consult-cat-card { padding: 14px 14px; }
+      .consult-cat-icon { width: 34px; height: 34px; font-size: 17px; }
+      .consult-cat-name { font-size: 15px; }
+      .consult-title { font-size: 1.4rem; margin-bottom: 8px; }
+      .consult-left-top-title { font-size: 1.35rem; padding-bottom: 14px; }
+      .consult-right { padding: 22px 16px; border-radius: 16px; }
+      .form-row-2col { grid-template-columns: 1fr; gap: 14px; }
+      .filter-tabs { flex-wrap: wrap; gap: 6px; }
+      .filter-tab-btn { padding: 8px 12px; font-size: 12px; }
+      .filter-status-row { font-size: 12px; }
+      .course-list { gap: 20px; }
+      .course-meta { font-size: 11.5px; gap: 6px; }
+      .course-meta .start-badge { font-size: 11.5px; }
+      .benefit-tags-row { gap: 6px; }
+      .benefit-tag { font-size: 11px; padding: 4px 9px; }
+      .course-title { font-size: 17.5px; padding-bottom: 16px; margin-bottom: 16px; }
+
+      /* [5번 개선] 모바일 카드 내 dt / dd 상하 스택형 최적화 */
       .spec-list {
+        grid-template-columns: repeat(2, 1fr);
         gap: 8px;
         margin-bottom: 20px;
       }
       .spec-row {
-        padding: 11px 13px;
-        font-size: 13.5px;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 4px;
+        padding: 10px 12px;
+      }
+      .spec-row.spec-full {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
       }
       .spec-row dt {
-        font-size: 12.5px;
+        font-size: 11.5px;
+        color: var(--text-muted);
       }
+      .spec-row dd {
+        text-align: left;
+        font-size: 13.5px;
+        line-height: 1.35;
+        width: 100%;
+      }
+      .spec-row.spec-full dd {
+        text-align: right;
+        width: auto;
+      }
+
       .course-footer {
         grid-template-columns: 1fr 1fr;
         gap: 8px;
@@ -2477,27 +2226,16 @@
         align-items: flex-start;
         padding: 28px 16px;
       }
-      .footer-right {
-        text-align: left;
-      }
+      .footer-right { text-align: left; }
       .floating-bar {
         bottom: 12px;
         max-width: calc(100% - 20px);
         padding: 5px 6px 5px 12px;
         gap: 7px;
       }
-      .floating-bar-text {
-        font-size: 11.5px;
-      }
-      .floating-consult-btn {
-        padding: 5px 10px;
-        font-size: 11px;
-      }
-      .floating-top-btn {
-        width: 25px;
-        height: 25px;
-        font-size: 12px;
-      }
+      .floating-bar-text { font-size: 11.5px; }
+      .floating-consult-btn { padding: 5px 10px; font-size: 11px; }
+      .floating-top-btn { width: 25px; height: 25px; font-size: 12px; }
     }
   </style>
 </head>
@@ -2633,7 +2371,7 @@
           </div>
         </div>
 
-        <!-- ★ 진행중인 부트캠프 하단 리스트 (구글 스프레드시트 실시간 연동 & 개강일순 정렬) ★ -->
+        <!-- 진행중인 부트캠프 하단 리스트 -->
         <div class="ongoing-quick-list-wrap" aria-label="진행중인 부트캠프 전체 리스트">
           <div class="ongoing-quick-list-bar">
             <div class="ongoing-quick-list-title">
@@ -2657,7 +2395,7 @@
       </section>
     </div>
 
-    <!-- 고민 리스트 영역 (클릭 시 맞춤 필터 및 섹션 이동) -->
+    <!-- 고민 리스트 영역 -->
     <div class="scroll-reveal">
       <section class="editorial-box">
         <div class="title-block">
@@ -2792,10 +2530,9 @@
       </section>
     </div>
 
-    <!-- 맞춤 과정 상담신청 영역 (인풋헤븐 연동 & 낙관적 UI 적용) -->
+    <!-- 맞춤 과정 상담신청 영역 -->
     <div class="scroll-reveal">
       <section id="consult-section" class="consult-box" aria-label="나에게 맞는 과정 상담신청">
-        <!-- 왼쪽: 상단 제목 & 분야 카드 & 하단 타이틀 -->
         <div class="consult-left">
           <h2 class="consult-left-top-title">나에게 맞는 과정 상담신청</h2>
 
@@ -2852,7 +2589,6 @@
           </div>
         </div>
 
-        <!-- 오른쪽: 상담신청 폼 -->
         <div class="consult-right">
           <div id="consult-form-wrapper">
             <form id="inputhaven-consult-form" class="consult-form" action="https://inputhaven.com/api/v1/submit" method="POST">
@@ -2946,7 +2682,6 @@
             </form>
           </div>
 
-          <!-- 낙관적 UI 전송 완료 화면 -->
           <div id="consult-success-view" class="consult-success-view" aria-live="polite">
             <div class="consult-success-icon">✓</div>
             <h4 class="consult-success-title">상담 신청이 완료되었습니다!</h4>
@@ -3004,7 +2739,7 @@
       </div>
     </div>
 
-    <!-- 과정 카드 리스트 (구글 시트 실시간 연동 로딩 후 표시) -->
+    <!-- 과정 카드 리스트 -->
     <div id="course-list-container" class="course-list">
       <div class="loading-state" role="status" aria-live="polite">
         <div class="loading-spinner" aria-hidden="true"></div>
@@ -3013,7 +2748,7 @@
     </div>
   </main>
 
-  <!-- 하단 플로팅 상담 바 (구글 시트 상담신청링크 자동 연동) -->
+  <!-- 하단 플로팅 상담 바 -->
   <div class="floating-bar" role="region" aria-label="빠른 상담 및 상단 이동">
     <p class="floating-bar-text">나에게 맞는 <span>국비지원과정</span> 추천!</p>
     <div class="floating-bar-actions">
@@ -3037,7 +2772,7 @@
 교육원은 다음의 목적을 위하여 개인정보를 처리합니다. 처리하고 있는 개인정보는 다음의 목적 이외의 용도로는 이용되지 않으며, 이용 목적이 변경될 시에는 사전동의를 구할 예정입니다.
 
 1. 홈페이지 회원 가입 및 관리: 회원 가입의사 확인, 회원제 서비스 제공에 따른 본인 식별․인증, 회원자격 유지․관리, 제한적 본인확인제 시행에 따른 본인확인, 서비스 부정이용 방지, 만 14세 미만 아동의 개인정보 처리시 법정대리인의 동의여부 확인, 각종 고지․통지, 고충처리 등을 목적으로 개인정보를 처리합니다.
-​2. 마케팅 및 광고에 활용: 신규 서비스 개발 및 특화, 이벤트 등 광고성 정보 전달, 접속 빈도 파악 또는 회원의 서비스 이용에 대한 통계
+2. 마케팅 및 광고에 활용: 신규 서비스 개발 및 특화, 이벤트 등 광고성 정보 전달, 접속 빈도 파악 또는 회원의 서비스 이용에 대한 통계
 3. 기타: 교육 서비스 제공, 가입 및 가입 횟수 제한, 추후 법정 대리인 본인확인, 분쟁 조정을 위한 기록 보존, 상담문의 빈도파악
 교육원은 위에 명시한 목적을 위해 다음과 같은 개인정보를 수집하고 있습니다.
 
@@ -3064,7 +2799,7 @@
 교육원은 회원가입, 회원정보수정, 수강신청, 간편문의, 온라인상담, 국비지원 조회 등을 위해 아래와 같은 개인정보를 수집하고 있습니다.
 
 1. 홈페이지 상담신청: [필수] 이름, 생년월일, 연락처
-​2. 자동 수집 항목: IP주소, 쿠키, MAC주소, 서비스 이용기록, 방문기록, 불량 이용기록 등
+2. 자동 수집 항목: IP주소, 쿠키, MAC주소, 서비스 이용기록, 방문기록, 불량 이용기록 등
 
 ■ 개인정보의 파기
 1. 개인정보 보유기간의 경과, 처리목적 달성 등 개인정보가 불필요하게 되었을 때에는 지체없이 해당 개인정보를 파기합니다.
@@ -3107,7 +2842,6 @@
     <div class="footer-inner">
       <div class="footer-left">
         <p class="footer-brand">국비지원 부트캠프 모아보기</p>
-        <!-- 구글 시트 O열 '담당자명' 연동 -->
         <p class="footer-manager">홈페이지담당자: <span id="footer-manager-name">이종우</span></p>
       </div>
       <div class="footer-right">
@@ -3117,16 +2851,13 @@
   </footer>
 
   <script>
-    // ★ 구글 Apps Script 웹 앱 URL ★
     const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbxtT6FQPFHJujZ3kOc7OQknXmU_CeJtfFqKwKNy8dm66YG6IfnVRK6DpgVGUUq1C0pbLQ/exec";
 
-    // 시트 연결 전 기본 상담링크 및 담당자명
     const DEFAULT_SETTINGS = {
       consultLink: "https://naver.me/FHOGgOaN",
       managerName: "이종우"
     };
 
-    // 네트워크 오류 대비 기본 과정 데이터
     const FALLBACK_COURSES = [
       {
         "기관명칭": "교육기관",
@@ -3242,7 +2973,6 @@
       }
     ];
 
-    // 인라인 SVG 아이콘 모음
     const ICONS = {
       org: '<svg class="spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/></svg>',
       calendar: '<svg class="spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
@@ -3254,7 +2984,6 @@
       share: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>'
     };
 
-    // 스크롤 애니메이션 관찰자 설정
     const observer = new IntersectionObserver(
       (entries, obs) => {
         entries.forEach((entry) => {
@@ -3264,15 +2993,11 @@
           }
         });
       },
-      {
-        threshold: 0.08,
-        rootMargin: '0px 0px -20px 0px'
-      }
+      { threshold: 0.08, rootMargin: '0px 0px -20px 0px' }
     );
 
     document.querySelectorAll('.scroll-reveal').forEach((el) => observer.observe(el));
 
-    // HTML 특수문자 이스케이프 함수
     function escapeHtml(str) {
       if (!str) return "";
       return String(str)
@@ -3283,7 +3008,16 @@
         .replace(/'/g, "&#039;");
     }
 
-    // 상담신청 링크 및 담당자명 업데이트 함수
+    // [1번 개선] 검색어 하이라이트 렌더링 함수
+    function highlightText(rawText, query) {
+      const safe = escapeHtml(rawText);
+      const q = (query || "").trim();
+      if (!q) return safe;
+      const escapedQuery = q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const regex = new RegExp(`(${escapedQuery})`, "gi");
+      return safe.replace(regex, '<mark class="search-hl">$1</mark>');
+    }
+
     function applySiteSettings(settings, courses) {
       let consultLink = settings && settings.consultLink ? settings.consultLink : "";
       let managerName = settings && settings.managerName ? settings.managerName : "";
@@ -3298,17 +3032,13 @@
       }
 
       const finalConsultUrl = consultLink || DEFAULT_SETTINGS.consultLink;
-
       const floatingConsultBtn = document.getElementById("floating-consult-btn");
       if (floatingConsultBtn) floatingConsultBtn.href = finalConsultUrl;
 
       const managerSpan = document.getElementById("footer-manager-name");
-      if (managerSpan) {
-        managerSpan.textContent = managerName || DEFAULT_SETTINGS.managerName;
-      }
+      if (managerSpan) managerSpan.textContent = managerName || DEFAULT_SETTINGS.managerName;
     }
 
-    // 개인정보 처리방침 모달 열기/닫기 전역 함수
     function openPrivacyModal() {
       const privacyModal = document.getElementById("privacy-modal-backdrop");
       if (privacyModal) {
@@ -3325,7 +3055,6 @@
       }
     }
 
-    // 개강일 문자열에서 비교용 숫자(20261109) 추출
     function parseStartDateValue(dateStr) {
       if (!dateStr) return 99999999;
       const match = String(dateStr).match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);
@@ -3338,7 +3067,6 @@
       return 99999999;
     }
 
-    // 개강일 표시 포맷 정리 함수
     function formatCleanStartDate(dateStr) {
       if (!dateStr) return "";
       const raw = String(dateStr).trim();
@@ -3352,7 +3080,6 @@
       return raw.replace(/\s*개강$/, "");
     }
 
-    // 실시간 D-Day 배지 HTML 생성 (개강일이 지났으면 '추가모집중' 자동 표시)
     function getDdayBadgeHtml(dateStr) {
       if (!dateStr) return "";
       const match = String(dateStr).match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);
@@ -3379,7 +3106,6 @@
       }
     }
 
-    // ★ 구글 스프레드시트 데이터 기반 필터 & 혜택 태그 자동 분류 ★
     function analyzeCourseFeatures(course) {
       const org = String(course["기관명"] || "");
       const title = String(course["과정명"] || course["과목명"] || "");
@@ -3440,7 +3166,6 @@
       };
     }
 
-    // 시트 열 이름 공백/표기 차이를 유연하게 매칭하여 값 추출
     function getCourseField(course, candidateKeys) {
       if (!course || typeof course !== "object") return "";
       for (const key of candidateKeys) {
@@ -3462,7 +3187,6 @@
       return "";
     }
 
-    // 개강일 빠른순 정렬
     function sortCoursesByStartDate(courses) {
       return courses
         .map((course, index) => ({ course, index }))
@@ -3475,7 +3199,6 @@
         .map((item) => item.course);
     }
 
-    // 상단 무한 루프 슬라이드 상태 관리 변수
     let ongoingCourseCount = 0;
     let ongoingCurrentOffset = 0;
     let ongoingManualTargetDelta = 0;
@@ -3496,12 +3219,8 @@
       const track = document.getElementById("ongoing-list-container");
       if (!track) return 280;
       const cards = track.querySelectorAll(".ongoing-card");
-      if (cards.length >= 2) {
-        return cards[1].offsetLeft - cards[0].offsetLeft;
-      }
-      if (cards.length === 1) {
-        return cards[0].getBoundingClientRect().width + 16;
-      }
+      if (cards.length >= 2) return cards[1].offsetLeft - cards[0].offsetLeft;
+      if (cards.length === 1) return cards[0].getBoundingClientRect().width + 16;
       return 280;
     }
 
@@ -3542,7 +3261,6 @@
     let ongoingDidDrag = false;
     let ongoingTouchResumeTimer = null;
 
-    // 특정 과정 카드로 스크롤 및 하이라이트
     function focusCourseCardByIndex(idx) {
       const targetCard = document.getElementById(`course-card-${idx}`);
       if (!targetCard) return;
@@ -3615,12 +3333,8 @@
         ongoingManualTargetDelta += getOngoingStepWidth();
       });
 
-      viewport.addEventListener("mouseenter", () => {
-        ongoingIsPaused = true;
-      });
-      viewport.addEventListener("mouseleave", () => {
-        ongoingIsPaused = false;
-      });
+      viewport.addEventListener("mouseenter", () => { ongoingIsPaused = true; });
+      viewport.addEventListener("mouseleave", () => { ongoingIsPaused = false; });
 
       let touchStartX = 0;
       let touchStartY = 0;
@@ -3659,12 +3373,8 @@
         }
 
         if (isHorizontalSwipe) {
-          if (Math.abs(totalDx) > 8) {
-            ongoingDidDrag = true;
-          }
-          if (e.cancelable) {
-            e.preventDefault();
-          }
+          if (Math.abs(totalDx) > 8) ongoingDidDrag = true;
+          if (e.cancelable) e.preventDefault();
 
           const now = performance.now();
           const dt = Math.max(now - touchLastTime, 1);
@@ -3681,9 +3391,7 @@
           }
 
           const track = document.getElementById("ongoing-list-container");
-          if (track) {
-            track.style.transform = `translate3d(${-ongoingCurrentOffset}px, 0, 0)`;
-          }
+          if (track) track.style.transform = `translate3d(${-ongoingCurrentOffset}px, 0, 0)`;
 
           touchVelocityX = dx / dt;
           touchLastX = currentX;
@@ -3712,7 +3420,6 @@
       }
     }
 
-    // 상단 진행중인 부트캠프 요약 슬라이드 렌더링
     function renderOngoingCourses(sortedCourses) {
       const ongoingContainer = document.getElementById("ongoing-list-container");
       if (!ongoingContainer) return;
@@ -3745,9 +3452,7 @@
         card.href = `#course-card-${originalIndex}`;
         card.className = "ongoing-card";
         card.setAttribute("data-course-index", String(originalIndex));
-        if (isClone) {
-          card.setAttribute("aria-hidden", "true");
-        }
+        if (isClone) card.setAttribute("aria-hidden", "true");
 
         card.innerHTML = `
           <div class="ongoing-card-top">
@@ -3769,7 +3474,6 @@
       bindOngoingCardClicks();
     }
 
-    // 진행중인 부트캠프 하단 리스트 렌더링
     function renderOngoingQuickList(sortedCourses) {
       const quickListContainer = document.getElementById("ongoing-quick-list");
       const quickListCount = document.getElementById("ongoing-quick-list-count");
@@ -3783,9 +3487,7 @@
         return;
       }
 
-      if (quickListCount) {
-        quickListCount.textContent = `${sortedCourses.length}개 과정`;
-      }
+      if (quickListCount) quickListCount.textContent = `${sortedCourses.length}개 과정`;
 
       sortedCourses.forEach((course, idx) => {
         const cleanDate = escapeHtml(formatCleanStartDate(course["개강일"] || ""));
@@ -3811,9 +3513,19 @@
       bindOngoingQuickListClicks();
     }
 
-    // 조건별 필터 적용 함수
     let currentFilterKey = "all";
     let currentSearchQuery = "";
+
+    // [1번 개선] 카드 내 하이라이트 대상 텍스트 일괄 업데이트
+    function updateCardSearchHighlights() {
+      const wrappers = document.querySelectorAll("#course-list-container .course-card-wrapper");
+      wrappers.forEach((wrapper) => {
+        wrapper.querySelectorAll("[data-hl-raw]").forEach((el) => {
+          const raw = el.getAttribute("data-hl-raw") || "";
+          el.innerHTML = highlightText(raw, currentSearchQuery);
+        });
+      });
+    }
 
     function applyCourseFilter(filterKey) {
       if (filterKey) {
@@ -3835,13 +3547,15 @@
       wrappers.forEach((wrapper) => {
         const keys = (wrapper.getAttribute("data-filter-keys") || "all").split(" ");
         const isCategoryMatch = currentFilterKey === "all" || keys.includes(currentFilterKey);
-        const cardText = (wrapper.textContent || "").toLowerCase();
+        const cardText = (wrapper.getAttribute("data-search-index") || wrapper.textContent || "").toLowerCase();
         const isSearchMatch = !normalizedQuery || cardText.includes(normalizedQuery);
 
         const isMatch = isCategoryMatch && isSearchMatch;
         wrapper.classList.toggle("is-hidden", !isMatch);
         if (isMatch) visibleCount++;
       });
+
+      updateCardSearchHighlights();
 
       const countEl = document.getElementById("visible-course-count");
       if (countEl) countEl.textContent = String(visibleCount);
@@ -3860,7 +3574,6 @@
       }
     }
 
-    // 과정 링크 복사(공유) 토스트 함수
     let toastTimer = null;
     function copyCourseShareLink(courseIndex, courseTitle) {
       const shareUrl = `${window.location.origin}${window.location.pathname}#course-card-${courseIndex}`;
@@ -3884,7 +3597,6 @@
       }
     }
 
-    // 상단 진행중인 부트캠프(슬라이드 + 리스트) & 하단 모집 과정 상세 목록 렌더링
     function renderCourses(courses) {
       const container = document.getElementById("course-list-container");
       container.innerHTML = "";
@@ -3905,28 +3617,32 @@
 
       sortedCourses.forEach((course, index) => {
         const orgLabel = course["기관명칭"] ? escapeHtml(course["기관명칭"]) : "주관기관";
-        const orgName = escapeHtml(course["기관명"]);
-        const title = escapeHtml(course["과정명"] || course["과목명"]);
-        const startDate = escapeHtml(formatCleanStartDate(course["개강일"]));
-        const location = escapeHtml(course["교육장소"]);
-        const method = escapeHtml(course["교육방식"]);
-        const type = escapeHtml(course["교육유형"]);
-        const cost = escapeHtml(course["교육비용"]);
-        const selfPay = escapeHtml(course["자비부담금"]);
+        const rawOrgName = String(course["기관명"] || "");
+        const rawTitle = String(course["과정명"] || course["과목명"] || "");
+        const rawStartDate = formatCleanStartDate(course["개강일"] || "");
+        const rawLocation = String(course["교육장소"] || "");
+        const rawMethod = String(course["교육방식"] || "");
+        const rawType = String(course["교육유형"] || "");
+        const rawCost = String(course["교육비용"] || "");
+        const rawSelfPay = String(course["자비부담금"] || "");
+
         const detailUrl = escapeHtml(course["상세링크"] || "#");
         const applyUrl = escapeHtml(course["지원링크"] || "#");
 
         const metaSummary = course["상단요약"] && String(course["상단요약"]).trim() !== ""
           ? escapeHtml(course["상단요약"])
-          : `${type} · ${method}`;
+          : `${escapeHtml(rawType)} · ${escapeHtml(rawMethod)}`;
 
-        const startBadgeText = startDate.includes("개강") ? startDate : `${startDate} 개강`;
+        const startBadgeText = rawStartDate.includes("개강") ? escapeHtml(rawStartDate) : `${escapeHtml(rawStartDate)} 개강`;
         const ddayBadge = getDdayBadgeHtml(course["개강일"]);
         const features = analyzeCourseFeatures(course);
+
+        const searchIndexText = `${rawOrgName} ${rawTitle} ${rawStartDate} ${rawLocation} ${rawMethod} ${rawType} ${rawSelfPay} ${metaSummary}`;
 
         const wrapper = document.createElement("div");
         wrapper.className = "scroll-reveal course-card-wrapper";
         wrapper.setAttribute("data-filter-keys", features.filterKeys);
+        wrapper.setAttribute("data-search-index", searchIndexText);
 
         wrapper.innerHTML = `
           <article id="course-card-${index}" class="course-card">
@@ -3938,20 +3654,20 @@
               <span>${metaSummary}</span>
             </div>
             ${features.tagsHtml ? `<div class="benefit-tags-row">${features.tagsHtml}</div>` : ""}
-            <h3 class="course-title">${title}</h3>
+            <h3 class="course-title" data-hl-raw="${escapeHtml(rawTitle)}">${escapeHtml(rawTitle)}</h3>
             <dl class="spec-list">
-              <div class="spec-row"><dt>${ICONS.org}${orgLabel}</dt><dd class="strong-white">${orgName}</dd></div>
-              <div class="spec-row"><dt>${ICONS.calendar}개강일</dt><dd class="num strong-accent">${startDate}</dd></div>
-              <div class="spec-row"><dt>${ICONS.location}교육장소</dt><dd>${location}</dd></div>
-              <div class="spec-row"><dt>${ICONS.method}교육방식</dt><dd>${method}</dd></div>
-              <div class="spec-row"><dt>${ICONS.type}교육유형</dt><dd>${type}</dd></div>
-              <div class="spec-row"><dt>${ICONS.cost}교육비용</dt><dd class="num">${cost}</dd></div>
-              <div class="spec-row spec-full"><dt>${ICONS.selfPay}자비부담금</dt><dd class="num ${features.isFree ? "strong-free" : "strong-white"}">${selfPay}</dd></div>
+              <div class="spec-row"><dt>${ICONS.org}${orgLabel}</dt><dd class="strong-white" data-hl-raw="${escapeHtml(rawOrgName)}">${escapeHtml(rawOrgName)}</dd></div>
+              <div class="spec-row"><dt>${ICONS.calendar}개강일</dt><dd class="num strong-accent" data-hl-raw="${escapeHtml(rawStartDate)}">${escapeHtml(rawStartDate)}</dd></div>
+              <div class="spec-row"><dt>${ICONS.location}교육장소</dt><dd data-hl-raw="${escapeHtml(rawLocation)}">${escapeHtml(rawLocation)}</dd></div>
+              <div class="spec-row"><dt>${ICONS.method}교육방식</dt><dd data-hl-raw="${escapeHtml(rawMethod)}">${escapeHtml(rawMethod)}</dd></div>
+              <div class="spec-row"><dt>${ICONS.type}교육유형</dt><dd data-hl-raw="${escapeHtml(rawType)}">${escapeHtml(rawType)}</dd></div>
+              <div class="spec-row"><dt>${ICONS.cost}교육비용</dt><dd class="num" data-hl-raw="${escapeHtml(rawCost)}">${escapeHtml(rawCost)}</dd></div>
+              <div class="spec-row spec-full"><dt>${ICONS.selfPay}자비부담금</dt><dd class="num ${features.isFree ? "strong-free" : "strong-white"}" data-hl-raw="${escapeHtml(rawSelfPay)}">${escapeHtml(rawSelfPay)}</dd></div>
             </dl>
             <div class="course-footer">
               <a href="${detailUrl}" target="_blank" rel="noopener noreferrer" class="detail-btn">홈페이지(커리큘럼)</a>
               <a href="${applyUrl}" target="_blank" rel="noopener noreferrer" class="apply-btn">지원접수</a>
-              <button type="button" class="share-btn" data-share-index="${index}" data-share-title="${title}" aria-label="과정 링크 복사">
+              <button type="button" class="share-btn" data-share-index="${index}" data-share-title="${escapeHtml(rawTitle)}" aria-label="과정 링크 복사">
                 ${ICONS.share}공유
               </button>
             </div>
@@ -3965,15 +3681,14 @@
       container.querySelectorAll(".share-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           const idx = btn.getAttribute("data-share-index");
-          const rawTitle = btn.getAttribute("data-share-title") || "국비지원 과정";
-          copyCourseShareLink(idx, rawTitle);
+          const title = btn.getAttribute("data-share-title") || "국비지원 과정";
+          copyCourseShareLink(idx, title);
         });
       });
 
       applyCourseFilter(currentFilterKey);
     }
 
-    // 구글 시트 데이터 불러오는 동안 로딩 중 화면 표시
     function showLoadingState() {
       const ongoingContainer = document.getElementById("ongoing-list-container");
       const quickListContainer = document.getElementById("ongoing-quick-list");
@@ -3994,9 +3709,7 @@
         `;
       }
 
-      if (quickListCount) {
-        quickListCount.textContent = "로딩중...";
-      }
+      if (quickListCount) quickListCount.textContent = "로딩중...";
 
       if (quickListContainer) {
         quickListContainer.innerHTML = `
@@ -4007,9 +3720,7 @@
         `;
       }
 
-      if (visibleCount) {
-        visibleCount.textContent = "-";
-      }
+      if (visibleCount) visibleCount.textContent = "-";
 
       if (courseContainer) {
         courseContainer.innerHTML = `
@@ -4021,7 +3732,6 @@
       }
     }
 
-    // 최상단 네비게이션 바, 필터 탭, 고민 리스트 클릭, 맨 위로 이동 버튼 이벤트 초기화
     function initInteractiveUI() {
       const heroConsultBtn = document.getElementById("hero-quick-consult-btn");
       if (heroConsultBtn) {
@@ -4070,9 +3780,7 @@
           const key = btn.getAttribute("data-nav-filter") || "all";
           applyCourseFilter(key);
           const listSec = document.getElementById("courses-list-section");
-          if (listSec) {
-            listSec.scrollIntoView({ behavior: "smooth", block: "start" });
-          }
+          if (listSec) listSec.scrollIntoView({ behavior: "smooth", block: "start" });
         });
       });
 
@@ -4107,12 +3815,9 @@
       }
 
       document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") {
-          closePrivacyModal();
-        }
+        if (e.key === "Escape") closePrivacyModal();
       });
 
-      // 인풋헤븐 상담 폼 전송
       const consultForm = document.getElementById("inputhaven-consult-form");
       const formWrapper = document.getElementById("consult-form-wrapper");
       const successView = document.getElementById("consult-success-view");
@@ -4135,9 +3840,7 @@
             method: "POST",
             body: formData,
             keepalive: true,
-            headers: {
-              "Accept": "application/json"
-            }
+            headers: { "Accept": "application/json" }
           }).catch((err) => {
             console.error("상담 신청 백그라운드 전송 중 오류:", err);
           });
@@ -4156,7 +3859,6 @@
       }
     }
 
-    // URL 해시(#course-card-2 등)로 직접 접속 시 해당 카드로 스크롤 및 강조
     function checkHashAndFocusCard() {
       const hash = window.location.hash;
       if (hash && hash.startsWith("#course-card-")) {
@@ -4167,7 +3869,6 @@
       }
     }
 
-    // 구글 시트에서 데이터 불러오기 (로딩 표시 후 실시간 연동)
     async function loadCoursesFromSheet() {
       initInteractiveUI();
       showLoadingState();
