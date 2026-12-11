@@ -3082,8 +3082,8 @@
     <div class="apply-modal">
       <div class="apply-modal-header">
         <div class="apply-modal-title-wrap">
-          <span class="apply-modal-badge">간편 온라인 지원접수</span>
-          <h3 id="apply-modal-title" class="apply-modal-title">과정 지원신청서</h3>
+          <span class="apply-modal-badge">온라인 과정지원</span>
+          <h3 id="apply-modal-title" class="apply-modal-title">과정 지원신청</h3>
         </div>
         <button type="button" class="privacy-modal-close" aria-label="닫기" onclick="closeApplyModal()">✕</button>
       </div>
@@ -3204,10 +3204,13 @@
 
         <div id="apply-success-view" class="apply-success-view" aria-live="polite">
           <div class="consult-success-icon">✓</div>
-          <h4 class="consult-success-title">지원신청이 정상 접수되었습니다!</h4>
+          <h4 class="consult-success-title">
+            <span id="apply-success-course-name" style="display:block; color:var(--c-emerald); font-size:15.5px; margin-bottom:6px; word-break:keep-all;">과정명</span>
+            지원신청이 정상 접수되었습니다!
+          </h4>
           <p class="consult-success-desc">
-            입력하신 내용이 담당자에게 바로 전달되었습니다.<br />
-            확인 후 순차적으로 연락드려 안내 도와드리겠습니다.
+            입력하신 내용이 담당자에게 전달되었습니다.<br />
+            확인 후 순차적으로 연락드리겠습니다.
           </p>
           <button type="button" class="consult-reset-btn" onclick="closeApplyModal()">
             확인
@@ -3445,8 +3448,8 @@
 
       if (applyForm) applyForm.reset();
       if (formWrapper) formWrapper.style.display = "block";
-      if (successView) successView.classList.remove("active");
-
+      document.getElementById("apply-modal-title").textContent = `${courseTitle} 지원신청`;
+      document.getElementById("apply-success-course-name").textContent = courseTitle;
       document.getElementById("apply-modal-meta").textContent = `${orgName} · ${startDate} 개강`;
       document.getElementById("apply-modal-course-name").textContent = courseTitle;
       document.getElementById("apply-field-course").value = courseTitle;
