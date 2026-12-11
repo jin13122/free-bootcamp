@@ -2716,9 +2716,7 @@
 
         <div class="consult-right">
           <div id="consult-form-wrapper">
-            <form id="inputhaven-consult-form" class="consult-form" action="https://inputhaven.com/api/v1/submit" method="POST">
-              <input type="hidden" name="_form_id" value="4b438c9e6800930ddc86ef7df001d346" />
-
+            <form id="inputhaven-consult-form" class="consult-form">
               <div class="form-group">
                 <label class="form-label" for="consult-field-category">
                   상담분야 <span class="req">(필수)</span>
@@ -2726,7 +2724,7 @@
                 <input
                   type="text"
                   id="consult-field-category"
-                  name="상담분야"
+                  name="과정명"
                   class="form-input"
                   value="나에게 맞는 부트캠프 상담신청"
                   readonly
@@ -2742,7 +2740,7 @@
                   <input
                     type="text"
                     id="consult-field-name"
-                    name="name"
+                    name="이름"
                     class="form-input"
                     placeholder="홍길동"
                     required
@@ -2779,13 +2777,43 @@
                 />
               </div>
 
+              <div class="form-row-2col">
+                <div class="form-group">
+                  <label class="form-label" for="consult-field-region">
+                    거주지역 <span class="req">(필수)</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="consult-field-region"
+                    name="거주지역"
+                    class="form-input"
+                    placeholder="예: 서울 관악구"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="consult-field-edu">
+                    최종학력/전공 <span class="req">(필수)</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="consult-field-edu"
+                    name="최종학력전공"
+                    class="form-input"
+                    placeholder="예: 한국대학교/경영학과, 고졸"
+                    required
+                  />
+                </div>
+              </div>
+
               <div class="form-group">
                 <label class="form-label" for="consult-field-message">
                   문의내용 <span class="opt">(선택)</span>
                 </label>
                 <textarea
                   id="consult-field-message"
-                  name="message"
+                  name="문의내용"
                   class="form-textarea"
                   placeholder="궁금하신 점을 자유롭게 적어주세요."
                 ></textarea>
@@ -4198,22 +4226,31 @@
         consultForm.addEventListener("submit", (e) => {
           e.preventDefault();
 
-          const formData = new FormData(consultForm);
-          formData.set("이름", formData.get("name") || "");
-          formData.set("문의내용", formData.get("message") || "");
+          const payload = {
+            과정명: document.getElementById("consult-field-category").value,
+            이름: document.getElementById("consult-field-name").value,
+            생년월일: document.getElementById("consult-field-birth").value,
+            연락처: document.getElementById("consult-field-phone").value,
+            거주지역: document.getElementById("consult-field-region").value,
+            최종학력전공: document.getElementById("consult-field-edu").value,
+            문의내용: document.getElementById("consult-field-message").value.trim()
+          };
 
           if (formWrapper && successView) {
             formWrapper.style.display = "none";
             successView.classList.add("active");
           }
 
-          fetch(consultForm.action, {
-            method: "POST",
-            body: formData,
-            keepalive: true,
-            headers: { "Accept": "application/json" }
+          const queryParams = new URLSearchParams({
+            action: "apply",
+            ...payload
+          });
+
+          fetch(`${SHEET_API_URL}?${queryParams.toString()}`, {
+            method: "GET",
+            mode: "no-cors"
           }).catch((err) => {
-            console.error("상담 신청 백그라운드 전송 중 오류:", err);
+            console.error("스프레드시트 상담신청 전송 오류:", err);
           });
 
           consultForm.reset();
