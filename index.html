@@ -4174,19 +4174,15 @@
             applySuccessView.classList.add("active");
           }
 
-          // Google Apps Script 웹 앱으로 POST 전송 (no-cors 호환성 확보를 위해 keepalive 제거 및 form-urlencoded 병행 지원)
-          const formBody = new URLSearchParams();
-          Object.keys(payload).forEach((key) => {
-            formBody.append(key, payload[key]);
+          // Google Apps Script 302 리다이렉트 시 POST 바디 유실을 방지하기 위해 GET 쿼리 파라미터로 확실하게 전송
+          const queryParams = new URLSearchParams({
+            action: "apply",
+            ...payload
           });
 
-          fetch(SHEET_API_URL, {
-            method: "POST",
-            mode: "no-cors",
-            headers: {
-              "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
-            },
-            body: formBody.toString()
+          fetch(`${SHEET_API_URL}?${queryParams.toString()}`, {
+            method: "GET",
+            mode: "no-cors"
           }).catch((err) => {
             console.error("스프레드시트 지원접수 전송 오류:", err);
           });
