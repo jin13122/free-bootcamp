@@ -1383,6 +1383,131 @@
       background: var(--accent-hover);
     }
 
+    /* 과정별 지원신청 모달 팝업 스타일 */
+    .apply-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .apply-modal-backdrop.open {
+      display: flex !important;
+    }
+
+    .apply-modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 48px rgba(15, 23, 42, 0.28);
+      overflow: hidden;
+      animation: modalFadeIn 0.2s ease-out;
+    }
+
+    .apply-modal-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--c-emerald-bg);
+    }
+
+    .apply-modal-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .apply-modal-badge {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--c-emerald);
+    }
+
+    .apply-modal-title {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .apply-modal-body {
+      padding: 22px 24px;
+      overflow-y: auto;
+    }
+
+    .apply-course-summary-box {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .apply-course-summary-meta {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--c-blue);
+    }
+
+    .apply-course-summary-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.4;
+      word-break: keep-all;
+    }
+
+    .apply-form-submit-btn {
+      width: 100%;
+      padding: 15px 24px;
+      margin-top: 6px;
+      background: var(--c-emerald);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 15.5px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 8px 20px -4px rgba(5, 150, 105, 0.35);
+      transition: all 0.18s ease;
+    }
+
+    .apply-form-submit-btn:hover {
+      background: #047857;
+      transform: translateY(-1px);
+    }
+
+    .apply-success-view {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px 12px;
+      gap: 12px;
+    }
+
+    .apply-success-view.active {
+      display: flex;
+    }
+
     /* 과정 목록 타이틀 및 조건별 필터 바 */
     .list-heading {
       width: 100%;
@@ -2838,6 +2963,146 @@
   <!-- 링크 복사 알림 토스트 -->
   <div id="copy-toast" class="copy-toast" role="status" aria-live="polite">과정 링크가 복사되었습니다!</div>
 
+  <!-- 과정별 빠른 지원신청 모달 팝업 -->
+  <div id="apply-modal-backdrop" class="apply-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="apply-modal-title" onclick="if(event.target === this) closeApplyModal()">
+    <div class="apply-modal">
+      <div class="apply-modal-header">
+        <div class="apply-modal-title-wrap">
+          <span class="apply-modal-badge">간편 온라인 지원접수</span>
+          <h3 id="apply-modal-title" class="apply-modal-title">과정 지원신청서</h3>
+        </div>
+        <button type="button" class="privacy-modal-close" aria-label="닫기" onclick="closeApplyModal()">✕</button>
+      </div>
+      <div class="apply-modal-body">
+        <div id="apply-form-wrapper">
+          <div class="apply-course-summary-box">
+            <span id="apply-modal-meta" class="apply-course-summary-meta">주관기관 · 개강일</span>
+            <div id="apply-modal-course-name" class="apply-course-summary-name">선택한 부트캠프 과정명</div>
+          </div>
+
+          <form id="sheet-apply-form" class="consult-form">
+            <input type="hidden" id="apply-field-course" name="과정명" />
+            <input type="hidden" id="apply-field-org" name="기관명" />
+            <input type="hidden" id="apply-field-start" name="개강일" />
+
+            <div class="form-row-2col">
+              <div class="form-group">
+                <label class="form-label" for="apply-field-name">
+                  이름 <span class="req">(필수)</span>
+                </label>
+                <input
+                  type="text"
+                  id="apply-field-name"
+                  name="이름"
+                  class="form-input"
+                  placeholder="홍길동"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="apply-field-birth">
+                  생년월일 <span class="req">(필수)</span>
+                </label>
+                <input
+                  type="text"
+                  id="apply-field-birth"
+                  name="생년월일"
+                  class="form-input num"
+                  placeholder="예: 991231"
+                  maxlength="8"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="apply-field-phone">
+                연락처 <span class="req">(필수)</span>
+              </label>
+              <input
+                type="tel"
+                id="apply-field-phone"
+                name="연락처"
+                class="form-input num"
+                placeholder="010-0000-0000"
+                required
+              />
+            </div>
+
+            <div class="form-row-2col">
+              <div class="form-group">
+                <label class="form-label" for="apply-field-region">
+                  거주지역 <span class="req">(필수)</span>
+                </label>
+                <input
+                  type="text"
+                  id="apply-field-region"
+                  name="거주지역"
+                  class="form-input"
+                  placeholder="예: 서울 관악구"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="apply-field-edu">
+                  최종학력/전공 <span class="req">(필수)</span>
+                </label>
+                <input
+                  type="text"
+                  id="apply-field-edu"
+                  name="최종학력전공"
+                  class="form-input"
+                  placeholder="예: 한국대학교/경영학과, 고졸"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="apply-field-memo">
+                문의내용 <span class="opt">(선택)</span>
+              </label>
+              <textarea
+                id="apply-field-memo"
+                name="문의내용"
+                class="form-textarea"
+                placeholder="궁금하신 점이나 희망사항을 자유롭게 적어주세요."
+              ></textarea>
+            </div>
+
+            <div class="privacy-agree-row">
+              <label class="privacy-checkbox-label">
+                <input type="checkbox" id="apply-privacy-check" checked required />
+                <span>개인정보 수집 및 이용에 동의합니다.</span>
+              </label>
+              <button type="button" class="privacy-detail-open-btn" onclick="openPrivacyModal()">
+                자세히보기
+              </button>
+            </div>
+
+            <button type="submit" class="apply-form-submit-btn">
+              지원신청 완료하기
+            </button>
+          </form>
+        </div>
+
+        <div id="apply-success-view" class="apply-success-view" aria-live="polite">
+          <div class="consult-success-icon">✓</div>
+          <h4 class="consult-success-title">지원신청이 정상 접수되었습니다!</h4>
+          <p class="consult-success-desc">
+            입력하신 내용이 담당자에게 바로 전달되었습니다.<br />
+            확인 후 순차적으로 연락드려 안내 도와드리겠습니다.
+          </p>
+          <button type="button" class="consult-reset-btn" onclick="closeApplyModal()">
+            확인
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <footer>
     <div class="footer-inner">
       <div class="footer-left">
@@ -3051,6 +3316,37 @@
       const privacyModal = document.getElementById("privacy-modal-backdrop");
       if (privacyModal) {
         privacyModal.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+    }
+
+    // 과정별 지원신청 모달 열기/닫기 함수
+    function openApplyModal(courseTitle, orgName, startDate) {
+      const backdrop = document.getElementById("apply-modal-backdrop");
+      const formWrapper = document.getElementById("apply-form-wrapper");
+      const successView = document.getElementById("apply-success-view");
+      const applyForm = document.getElementById("sheet-apply-form");
+
+      if (!backdrop) return;
+
+      if (applyForm) applyForm.reset();
+      if (formWrapper) formWrapper.style.display = "block";
+      if (successView) successView.classList.remove("active");
+
+      document.getElementById("apply-modal-meta").textContent = `${orgName} · ${startDate} 개강`;
+      document.getElementById("apply-modal-course-name").textContent = courseTitle;
+      document.getElementById("apply-field-course").value = courseTitle;
+      document.getElementById("apply-field-org").value = orgName;
+      document.getElementById("apply-field-start").value = startDate;
+
+      backdrop.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeApplyModal() {
+      const backdrop = document.getElementById("apply-modal-backdrop");
+      if (backdrop) {
+        backdrop.classList.remove("open");
         document.body.style.overflow = "";
       }
     }
@@ -3666,7 +3962,16 @@
             </dl>
             <div class="course-footer">
               <a href="${detailUrl}" target="_blank" rel="noopener noreferrer" class="detail-btn">홈페이지(커리큘럼)</a>
-              <a href="${applyUrl}" target="_blank" rel="noopener noreferrer" class="apply-btn">지원접수</a>
+              <button
+                type="button"
+                class="apply-btn open-apply-modal-btn"
+                data-course-title="${escapeHtml(rawTitle)}"
+                data-org-name="${escapeHtml(rawOrgName)}"
+                data-start-date="${escapeHtml(rawStartDate)}"
+                style="border:none; cursor:pointer; font-family:inherit;"
+              >
+                지원접수
+              </button>
               <button type="button" class="share-btn" data-share-index="${index}" data-share-title="${escapeHtml(rawTitle)}" aria-label="과정 링크 복사">
                 ${ICONS.share}공유
               </button>
@@ -3676,6 +3981,15 @@
 
         container.appendChild(wrapper);
         observer.observe(wrapper);
+      });
+
+      container.querySelectorAll(".open-apply-modal-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const cTitle = btn.getAttribute("data-course-title") || "";
+          const cOrg = btn.getAttribute("data-org-name") || "";
+          const cStart = btn.getAttribute("data-start-date") || "";
+          openApplyModal(cTitle, cOrg, cStart);
+        });
       });
 
       container.querySelectorAll(".share-btn").forEach((btn) => {
@@ -3755,6 +4069,20 @@
         });
       }
 
+      const applyPhoneInput = document.getElementById("apply-field-phone");
+      if (applyPhoneInput) {
+        applyPhoneInput.addEventListener("input", (e) => {
+          const digits = e.target.value.replace(/\D/g, "").slice(0, 11);
+          if (digits.length < 4) {
+            e.target.value = digits;
+          } else if (digits.length < 8) {
+            e.target.value = `${digits.slice(0, 3)}-${digits.slice(3)}`;
+          } else {
+            e.target.value = `${digits.slice(0, 3)}-${digits.slice(3, 7)}-${digits.slice(7)}`;
+          }
+        });
+      }
+
       const searchInput = document.getElementById("course-search-input");
       const searchClear = document.getElementById("course-search-clear");
       if (searchInput) {
@@ -3815,8 +4143,51 @@
       }
 
       document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") closePrivacyModal();
+        if (e.key === "Escape") {
+          closePrivacyModal();
+          closeApplyModal();
+        }
       });
+
+      // 과정별 지원신청서 구글 스프레드시트 실시간 전송
+      const sheetApplyForm = document.getElementById("sheet-apply-form");
+      const applyFormWrapper = document.getElementById("apply-form-wrapper");
+      const applySuccessView = document.getElementById("apply-success-view");
+
+      if (sheetApplyForm) {
+        sheetApplyForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+
+          const payload = {
+            과정명: document.getElementById("apply-field-course").value,
+            이름: document.getElementById("apply-field-name").value,
+            생년월일: document.getElementById("apply-field-birth").value,
+            연락처: document.getElementById("apply-field-phone").value,
+            거주지역: document.getElementById("apply-field-region").value,
+            최종학력전공: document.getElementById("apply-field-edu").value,
+            문의내용: document.getElementById("apply-field-memo").value.trim()
+          };
+
+          // 즉시 완료 화면 표시 (낙관적 UI)
+          if (applyFormWrapper && applySuccessView) {
+            applyFormWrapper.style.display = "none";
+            applySuccessView.classList.add("active");
+          }
+
+          // Google Apps Script 웹 앱으로 POST 전송
+          fetch(SHEET_API_URL, {
+            method: "POST",
+            mode: "no-cors",
+            keepalive: true,
+            headers: {
+              "Content-Type": "text/plain;charset=utf-8"
+            },
+            body: JSON.stringify(payload)
+          }).catch((err) => {
+            console.error("스프레드시트 지원접수 전송 오류:", err);
+          });
+        });
+      }
 
       const consultForm = document.getElementById("inputhaven-consult-form");
       const formWrapper = document.getElementById("consult-form-wrapper");
