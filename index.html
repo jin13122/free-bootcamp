@@ -1274,6 +1274,100 @@
       color: var(--c-violet);
     }
 
+    /* 랜덤 숫자 보안코드(캡차) 스타일 */
+    .captcha-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 8px 12px;
+    }
+
+    .captcha-code-display {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-width: 108px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #FFFFFF,
+        #FFFFFF 6px,
+        #EFF6FF 6px,
+        #EFF6FF 12px
+      );
+      border: 1px dashed #93C5FD;
+      user-select: none;
+      -webkit-user-select: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      flex-shrink: 0;
+    }
+
+    .captcha-digit {
+      display: inline-block;
+    }
+
+    .captcha-refresh-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text-secondary);
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .captcha-refresh-btn:hover {
+      border-color: var(--c-blue);
+      color: var(--c-blue);
+      background: var(--c-blue-bg);
+    }
+
+    .captcha-input {
+      flex: 1;
+      min-width: 0;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      font-family: 'JetBrains Mono', 'Noto Sans KR', sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .captcha-input:focus {
+      border-color: var(--c-blue);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .captcha-error-msg {
+      display: none;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--c-rose);
+      margin-top: 2px;
+    }
+
+    .captcha-error-msg.visible {
+      display: block;
+    }
+
     .consult-submit-btn {
       width: 100%;
       padding: 15px 24px;
@@ -2905,6 +2999,27 @@
                 ></textarea>
               </div>
 
+              <div class="form-group">
+                <label class="form-label" for="consult-captcha-input">
+                  자동입력 방지숫자 <span class="req">(필수)</span>
+                </label>
+                <div class="captcha-box">
+                  <div id="consult-captcha-display" class="captcha-code-display" aria-label="보안 숫자"></div>
+                  <button type="button" id="consult-captcha-refresh" class="captcha-refresh-btn" title="다른 숫자 보기" aria-label="보안 숫자 새로고침">↻</button>
+                  <input
+                    type="text"
+                    id="consult-captcha-input"
+                    class="captcha-input num"
+                    inputmode="numeric"
+                    maxlength="4"
+                    placeholder="좌측 숫자 4자리 입력"
+                    autocomplete="off"
+                    required
+                  />
+                </div>
+                <span id="consult-captcha-error" class="captcha-error-msg">자동입력 방지숫자가 일치하지 않습니다. 다시 입력해 주세요.</span>
+              </div>
+
               <div class="privacy-agree-row">
                 <label class="privacy-checkbox-label">
                   <input type="checkbox" id="consult-privacy-check" name="개인정보동의" value="동의함" checked required />
@@ -3186,6 +3301,27 @@
               ></textarea>
             </div>
 
+            <div class="form-group">
+              <label class="form-label" for="apply-captcha-input">
+                자동입력 방지숫자 <span class="req">(필수)</span>
+              </label>
+              <div class="captcha-box">
+                <div id="apply-captcha-display" class="captcha-code-display" aria-label="보안 숫자"></div>
+                <button type="button" id="apply-captcha-refresh" class="captcha-refresh-btn" title="다른 숫자 보기" aria-label="보안 숫자 새로고침">↻</button>
+                <input
+                  type="text"
+                  id="apply-captcha-input"
+                  class="captcha-input num"
+                  inputmode="numeric"
+                  maxlength="4"
+                  placeholder="좌측 숫자 4자리 입력"
+                  autocomplete="off"
+                  required
+                />
+              </div>
+              <span id="apply-captcha-error" class="captcha-error-msg">자동입력 방지숫자가 일치하지 않습니다. 다시 입력해 주세요.</span>
+            </div>
+
             <div class="privacy-agree-row">
               <label class="privacy-checkbox-label">
                 <input type="checkbox" id="apply-privacy-check" checked required />
@@ -3447,7 +3583,9 @@
       if (!backdrop) return;
 
       if (applyForm) applyForm.reset();
+      refreshCaptcha("apply");
       if (formWrapper) formWrapper.style.display = "block";
+      if (successView) successView.classList.remove("active");
       document.getElementById("apply-modal-title").textContent = `${courseTitle} 지원신청`;
       document.getElementById("apply-success-course-name").textContent = courseTitle;
       document.getElementById("apply-modal-meta").textContent = `${orgName} · ${startDate} 개강`;
@@ -3458,6 +3596,53 @@
 
       backdrop.classList.add("open");
       document.body.style.overflow = "hidden";
+    }
+
+    // 랜덤 4자리 숫자 자동입력 방지코드 생성 및 검증
+    const captchaStore = {
+      consult: "",
+      apply: ""
+    };
+
+    function refreshCaptcha(type) {
+      const code = String(Math.floor(1000 + Math.random() * 9000));
+      captchaStore[type] = code;
+
+      const displayEl = document.getElementById(`${type}-captcha-display`);
+      const inputEl = document.getElementById(`${type}-captcha-input`);
+      const errorEl = document.getElementById(`${type}-captcha-error`);
+
+      if (displayEl) {
+        const colors = ["#1D4ED8", "#6D28D9", "#047857", "#B45309", "#BE123C"];
+        const angles = [-9, -4, 5, 10, -7, 8];
+        displayEl.innerHTML = code
+          .split("")
+          .map((digit) => {
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            const angle = angles[Math.floor(Math.random() * angles.length)];
+            return `<span class="captcha-digit" style="color:${color}; transform:rotate(${angle}deg);">${digit}</span>`;
+          })
+          .join("");
+      }
+
+      if (inputEl) inputEl.value = "";
+      if (errorEl) errorEl.classList.remove("visible");
+    }
+
+    function validateCaptcha(type) {
+      const inputEl = document.getElementById(`${type}-captcha-input`);
+      const errorEl = document.getElementById(`${type}-captcha-error`);
+      const entered = inputEl ? inputEl.value.trim() : "";
+
+      if (!entered || entered !== captchaStore[type]) {
+        if (errorEl) errorEl.classList.add("visible");
+        refreshCaptcha(type);
+        if (inputEl) inputEl.focus();
+        return false;
+      }
+
+      if (errorEl) errorEl.classList.remove("visible");
+      return true;
     }
 
     function closeApplyModal() {
@@ -4336,9 +4521,23 @@
       const applyFormWrapper = document.getElementById("apply-form-wrapper");
       const applySuccessView = document.getElementById("apply-success-view");
 
+      refreshCaptcha("consult");
+      refreshCaptcha("apply");
+
+      const consultCaptchaRefresh = document.getElementById("consult-captcha-refresh");
+      if (consultCaptchaRefresh) {
+        consultCaptchaRefresh.addEventListener("click", () => refreshCaptcha("consult"));
+      }
+      const applyCaptchaRefresh = document.getElementById("apply-captcha-refresh");
+      if (applyCaptchaRefresh) {
+        applyCaptchaRefresh.addEventListener("click", () => refreshCaptcha("apply"));
+      }
+
       if (sheetApplyForm) {
         sheetApplyForm.addEventListener("submit", (e) => {
           e.preventDefault();
+
+          if (!validateCaptcha("apply")) return;
 
           const payload = {
             과정명: document.getElementById("apply-field-course").value,
@@ -4380,6 +4579,8 @@
         consultForm.addEventListener("submit", (e) => {
           e.preventDefault();
 
+          if (!validateCaptcha("consult")) return;
+
           const payload = {
             과정명: document.getElementById("consult-field-category").value,
             이름: document.getElementById("consult-field-name").value,
@@ -4408,11 +4609,13 @@
           });
 
           consultForm.reset();
+          refreshCaptcha("consult");
         });
       }
 
       if (resetBtn) {
         resetBtn.addEventListener("click", () => {
+          refreshCaptcha("consult");
           if (formWrapper && successView) {
             successView.classList.remove("active");
             formWrapper.style.display = "block";
