@@ -16,7 +16,10 @@ export default async function handler(req, res) {
   try {
     // 1. 과정 목록 조회 요청 (GET)
     if (req.method === "GET") {
-      const response = await fetch(SHEET_API_URL, { method: "GET" });
+      const response = await fetch(SHEET_API_URL, {
+        method: "GET",
+        redirect: "follow"
+      });
       if (!response.ok) {
         throw new Error(`Google Apps Script 응답 오류: ${response.status}`);
       }
@@ -29,7 +32,16 @@ export default async function handler(req, res) {
 
     // 2. 지원접수 및 상담신청 전송 요청 (POST)
     if (req.method === "POST") {
-      const payload = typeof req.body === "string" ? JSON.parse(req.body) : (req.body || {});
+      let payload = {};
+      if (typeof req.body === "string") {
+        try {
+          payload = JSON.parse(req.body);
+        } catch (e) {
+          payload = {};
+        }
+      } else {
+        payload = req.body || {};
+      }
 
       // Vercel 요청 헤더에서 실제 방문자 IP 추출 (Code.gs 스팸 5회 제한 연동용)
       const forwarded = req.headers["x-forwarded-for"];
@@ -50,10 +62,12 @@ export default async function handler(req, res) {
       });
 
       const response = await fetch(`${SHEET_API_URL}?${queryParams.toString()}`, {
-        method: "GET"
+        method: "GET",
+        redirect: "follow"
       });
 
       const resultText = await response.text();
+      res.setHeader("Content-Type", "application/json; charset=utf-8");
       return res.status(200).send(resultText);
     }
 
@@ -62,7 +76,8 @@ export default async function handler(req, res) {
     console.error("Vercel /api/sheet 프록시 오류:", error);
     return res.status(500).json({
       status: "error",
-      message: "서버 통신 중 오류가 발생했습니다."
+      message: "서버 통신 중 오류가 발생했습니다.",
+      detail: error.message
     });
   }
 }
