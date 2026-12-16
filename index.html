@@ -5075,17 +5075,54 @@
       }
     }
 
+    const SHEET_CACHE_KEY = "fb_cached_sheet_v1";
+
+    function readSheetCache() {
+      try {
+        const raw = localStorage.getItem(SHEET_CACHE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.courses) && parsed.courses.length > 0) {
+          return parsed;
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function writeSheetCache(settings, courses) {
+      try {
+        if (Array.isArray(courses) && courses.length > 0) {
+          localStorage.setItem(
+            SHEET_CACHE_KEY,
+            JSON.stringify({ settings: settings || {}, courses, savedAt: Date.now() })
+          );
+        }
+      } catch (e) {}
+    }
+
     async function loadCoursesFromSheet() {
       initInteractiveUI();
-      showLoadingState();
       initOngoingSliderControls();
 
+      // 1. 이전에 불러온 실제 구글 시트 캐시가 있으면 로딩 스피너 없이 0.1초 만에 즉시 출력
+      const cached = readSheetCache();
+      if (cached) {
+        applySiteSettings(cached.settings, cached.courses);
+        renderCourses(cached.courses);
+        checkHashAndFocusCard();
+      } else {
+        showLoadingState();
+      }
+
       if (!SHEET_API_URL || SHEET_API_URL.includes("여기에_웹앱_URL")) {
-        applySiteSettings(DEFAULT_SETTINGS, []);
-        showLoadErrorState();
+        if (!cached) {
+          applySiteSettings(DEFAULT_SETTINGS, []);
+          showLoadErrorState();
+        }
         return;
       }
 
+      // 2. 백그라운드에서 최신 구글 시트 데이터를 가져와 자연스럽게 최신화
       try {
         const response = await fetch(SHEET_API_URL);
         if (!response.ok) throw new Error("네트워크 응답 오류");
@@ -5094,13 +5131,18 @@
         const courses = Array.isArray(data) ? data : (data.courses || []);
         const settings = Array.isArray(data) ? {} : (data.settings || {});
 
+        writeSheetCache(settings, courses);
         applySiteSettings(settings, courses);
         renderCourses(courses);
-        checkHashAndFocusCard();
+        if (!cached) {
+          checkHashAndFocusCard();
+        }
       } catch (error) {
         console.error("구글 시트 연동 실패:", error);
-        applySiteSettings(DEFAULT_SETTINGS, []);
-        showLoadErrorState();
+        if (!cached) {
+          applySiteSettings(DEFAULT_SETTINGS, []);
+          showLoadErrorState();
+        }
       }
     }
 
