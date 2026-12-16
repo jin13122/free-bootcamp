@@ -58,7 +58,8 @@ export default async function handler(req, res) {
         연락처: payload["연락처"] || "",
         거주지역: payload["거주지역"] || "",
         최종학력전공: payload["최종학력전공"] || "",
-        문의내용: payload["문의내용"] || ""
+        문의내용: payload["문의내용"] || "",
+        유입경로: payload["유입경로"] || ""
       });
 
       const response = await fetch(`${SHEET_API_URL}?${queryParams.toString()}`, {
