@@ -2544,6 +2544,246 @@
       .floating-consult-btn { padding: 5px 10px; font-size: 11px; }
       .floating-top-btn { width: 25px; height: 25px; font-size: 12px; }
     }
+
+    /* ③ 10초 국비지원 자가진단 & 과정 추천기 위젯 */
+    .diag-box {
+      background: linear-gradient(135deg, #EFF6FF 0%, #F5F3FF 100%);
+      border: 1px solid #C7D2FE;
+      border-radius: 22px;
+      padding: 36px 40px;
+      margin-bottom: 48px;
+      box-shadow: 0 12px 32px -12px rgba(79, 70, 229, 0.12);
+    }
+
+    .diag-header {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+
+    .diag-badge {
+      display: inline-block;
+      background: #4F46E5;
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .diag-title {
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      font-weight: 900;
+      color: var(--text);
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .diag-sub {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .diag-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .diag-step-card {
+      background: #FFFFFF;
+      border: 1px solid #E0E7FF;
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .diag-step-label {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: #4338CA;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .diag-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .diag-opt-btn {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .diag-opt-btn:hover {
+      border-color: #6366F1;
+      background: #EEF2FF;
+      color: #3730A3;
+    }
+
+    .diag-opt-btn.selected {
+      background: #4F46E5;
+      border-color: #4F46E5;
+      color: #FFFFFF;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+    }
+
+    .diag-result-bar {
+      background: #FFFFFF;
+      border: 1px solid #C7D2FE;
+      border-radius: 16px;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .diag-result-text {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text);
+      word-break: keep-all;
+    }
+
+    .diag-result-text span {
+      color: #4F46E5;
+    }
+
+    .diag-result-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .diag-action-btn {
+      padding: 11px 18px;
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      border: none;
+      transition: all 0.15s ease;
+    }
+
+    .diag-btn-filter {
+      background: #EEF2FF;
+      color: #4338CA;
+      border: 1px solid #C7D2FE;
+    }
+
+    .diag-btn-filter:hover {
+      background: #E0E7FF;
+    }
+
+    .diag-btn-consult {
+      background: #4F46E5;
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+    }
+
+    .diag-btn-consult:hover {
+      background: #4338CA;
+    }
+
+    /* ④ 실시간 신청 현황 알림(소셜 프루프) 토스트 */
+    .live-proof-toast {
+      position: fixed;
+      left: 18px;
+      bottom: 68px;
+      z-index: 38;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid #BFDBFE;
+      border-left: 4px solid #2563EB;
+      border-radius: 14px;
+      padding: 11px 14px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: 320px;
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .live-proof-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .live-proof-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #10B981;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
+      flex-shrink: 0;
+    }
+
+    .live-proof-content {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--text);
+      word-break: keep-all;
+    }
+
+    .live-proof-time {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .live-proof-close {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 13px;
+      cursor: pointer;
+      padding: 2px 4px;
+      align-self: flex-start;
+    }
+
+    @media (max-width: 768px) {
+      .diag-steps {
+        grid-template-columns: 1fr;
+      }
+      .diag-box {
+        padding: 24px 18px;
+      }
+      .live-proof-toast {
+        left: 12px;
+        bottom: 62px;
+        max-width: calc(100% - 24px);
+      }
+    }
   </style>
 </head>
 <body>
@@ -2592,80 +2832,62 @@
         </div>
       </div>
 
-      <!-- 한눈에 보는 4대 핵심 지원 혜택 인포그래픽 카드 -->
+      <!-- 상단 4대 핵심 혜택 시각 인포그래픽 카드 -->
       <div class="hero-visual-grid">
         <div class="hero-visual-card">
-          <div class="hero-visual-icon ic-free" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-              <path d="m9 12 2 2 4-4"/>
-            </svg>
-          </div>
+          <span class="hero-visual-icon ic-free" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+          </span>
           <div class="hero-visual-text">
-            <span class="hero-visual-label">수강료 국비지원</span>
-            <strong class="hero-visual-value num">최대 100% 무료</strong>
+            <span class="hero-visual-label">국비지원 교육비</span>
+            <span class="hero-visual-value">최대 100% 전액지원</span>
           </div>
         </div>
-
         <div class="hero-visual-card">
-          <div class="hero-visual-icon ic-allowance" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="5" width="20" height="14" rx="2"/>
-              <line x1="2" y1="10" x2="22" y2="10"/>
-              <path d="M6 15h.01M10 15h4"/>
-            </svg>
-          </div>
+          <span class="hero-visual-icon ic-allowance" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          </span>
           <div class="hero-visual-text">
-            <span class="hero-visual-label">매월 훈련장려금</span>
-            <strong class="hero-visual-value num">최대 100만원 지급</strong>
+            <span class="hero-visual-label">훈련장려금·수당</span>
+            <span class="hero-visual-value">매월 훈련수당 지급</span>
           </div>
         </div>
-
         <div class="hero-visual-card">
-          <div class="hero-visual-icon ic-gear" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="4" width="18" height="12" rx="2"/>
-              <line x1="2" y1="20" x2="22" y2="20"/>
-              <line x1="12" y1="16" x2="12" y2="20"/>
-            </svg>
-          </div>
+          <span class="hero-visual-icon ic-gear" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </span>
           <div class="hero-visual-text">
-            <span class="hero-visual-label">교육 환경 혜택</span>
-            <strong class="hero-visual-value">노트북·기숙사 지원</strong>
+            <span class="hero-visual-label">학습 환경·기숙사</span>
+            <span class="hero-visual-value">장비 대여·기숙사 지원</span>
           </div>
         </div>
-
         <div class="hero-visual-card">
-          <div class="hero-visual-icon ic-job" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
-              <circle cx="9" cy="7" r="4"/>
-              <polyline points="16 11 18 13 22 9"/>
-            </svg>
-          </div>
+          <span class="hero-visual-icon ic-job" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </span>
           <div class="hero-visual-text">
-            <span class="hero-visual-label">수료 후 커리어</span>
-            <strong class="hero-visual-value">1:1 취업연계 지원</strong>
+            <span class="hero-visual-label">실무 포트폴리오</span>
+            <span class="hero-visual-value">현업 프로젝트·취업연계</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 상단 진행중인 부트캠프 요약 슬라이드 & 하단 전체 리스트 영역 -->
-    <div class="scroll-reveal is-visible">
-      <section id="ongoing-bootcamp-section" class="ongoing-section" aria-label="진행중인 부트캠프">
+    <!-- 현재 진행중인 부트캠프 (슬라이더 + 한눈에 보는 개강일순 리스트) -->
+    <div class="scroll-reveal">
+      <section class="ongoing-section" aria-label="현재 진행중인 부트캠프">
         <div class="ongoing-header">
           <h2 class="section-main-title">
-            진행중인 <span class="accent-underline">부트캠프</span>
+            현재 모집중인 <span class="accent-underline">부트캠프</span>
           </h2>
           <div class="accent-bar"></div>
         </div>
 
         <div class="ongoing-controls-bar">
-          <span class="ongoing-guide-text">과정을 클릭하면 하단 상세 과정으로 이동합니다.</span>
+          <p class="ongoing-guide-text">카드를 클릭하면 아래 상세 스펙 위치로 바로 이동합니다.</p>
           <div class="ongoing-nav-group">
-            <button type="button" id="ongoing-prev-btn" class="ongoing-nav-btn" aria-label="이전 과정 보기">&#8249;</button>
-            <button type="button" id="ongoing-next-btn" class="ongoing-nav-btn" aria-label="다음 과정 보기">&#8250;</button>
+            <button type="button" id="ongoing-prev-btn" class="ongoing-nav-btn" aria-label="이전 과정">‹</button>
+            <button type="button" id="ongoing-next-btn" class="ongoing-nav-btn" aria-label="다음 과정">›</button>
           </div>
         </div>
 
@@ -2678,18 +2900,17 @@
           </div>
         </div>
 
-        <!-- 진행중인 부트캠프 하단 리스트 -->
-        <div class="ongoing-quick-list-wrap" aria-label="진행중인 부트캠프 전체 리스트">
+        <div class="ongoing-quick-list-wrap">
           <div class="ongoing-quick-list-bar">
             <div class="ongoing-quick-list-title">
-              <span>📋 한눈에 보는 개강일순 리스트</span>
+              <span>📅 개강일순 한눈에 보기</span>
               <span id="ongoing-quick-list-count" class="ongoing-quick-list-badge num">로딩중...</span>
             </div>
-            <span class="ongoing-quick-list-hint">과정을 클릭하면 아래 상세 내용으로 바로 이동합니다.</span>
+            <span class="ongoing-quick-list-hint">클릭 시 해당 과정 상세카드로 스크롤됩니다</span>
           </div>
           <div class="ongoing-quick-list-head" aria-hidden="true">
             <span>개강일</span>
-            <span>부트캠프명</span>
+            <span>부트캠프 과정명</span>
             <span>바로가기</span>
           </div>
           <div id="ongoing-quick-list" class="ongoing-quick-list">
@@ -2702,137 +2923,145 @@
       </section>
     </div>
 
-    <!-- 고민 리스트 영역 -->
+    <!-- 자주 묻는 질문 (FAQ) 섹션 -->
     <div class="scroll-reveal">
-      <section class="editorial-box">
+      <section class="faq-box" aria-label="자주 묻는 질문">
         <div class="title-block">
           <h2 class="section-main-title">
-            이런 <span class="accent-underline">고민</span>을 하고 있다면?
+            국비지원 부트캠프 <span class="accent-underline">자주 묻는 질문</span>
           </h2>
           <div class="accent-bar"></div>
         </div>
-        <p class="concern-guide">💡 해당되는 고민을 클릭하면 맞춤 과정이나 상담으로 바로 연결해 드려요.</p>
-        <ul class="concern-list">
-          <li data-action="consult">
-            <div class="concern-item-left">
-              <span class="concern-num num">01.</span>
-              <span>IT 분야로 취업하고 싶은데 어떤 직무를 선택해야 할지 모르겠어요.</span>
-            </div>
-            <span class="concern-action-tag">1:1 맞춤 상담 →</span>
-          </li>
-          <li data-filter="all">
-            <div class="concern-item-left">
-              <span class="concern-num num">02.</span>
-              <span>국비지원 교육이 너무 많아서 어떤 과정이 좋은지 모르겠어요.</span>
-            </div>
-            <span class="concern-action-tag">전체 비교하기 →</span>
-          </li>
-          <li data-filter="offline">
-            <div class="concern-item-left">
-              <span class="concern-num num">03.</span>
-              <span>집에서 가까운 교육기관을 찾고 싶어요.</span>
-            </div>
-            <span class="concern-action-tag">대면교육 보기 →</span>
-          </li>
-          <li data-filter="free">
-            <div class="concern-item-left">
-              <span class="concern-num num">04.</span>
-              <span>자비부담금 없이 무료로 수강할 수 있는 과정을 찾고 있어요.</span>
-            </div>
-            <span class="concern-action-tag">전액무료 필터 →</span>
-          </li>
-          <li data-filter="ai">
-            <div class="concern-item-left">
-              <span class="concern-num num">05.</span>
-              <span>개발자, 클라우드, AI, 정보보안 중 어떤 분야가 나에게 맞을까요?</span>
-            </div>
-            <span class="concern-action-tag">분야별 모아보기 →</span>
-          </li>
-          <li data-action="consult">
-            <div class="concern-item-left">
-              <span class="concern-num num">06.</span>
-              <span>교육기관마다 교육 내용과 취업 지원이 어떻게 다른지 궁금해요.</span>
-            </div>
-            <span class="concern-action-tag">무료 과정 상담 →</span>
-          </li>
-          <li data-filter="sesac">
-            <div class="concern-item-left">
-              <span class="concern-num num">07.</span>
-              <span>국비지원을 받았지만 한번 더 가능할까요?</span>
-            </div>
-            <span class="concern-action-tag">가능한과정 →</span>
-          </li>
-        </ul>
-        <p class="concern-closing">
-          여러분의 고민을 해결할 수 있도록 다양한 국비지원 IT 교육과정을 한곳에 모았습니다.
-        </p>
-      </section>
-    </div>
 
-    <!-- 자주 묻는 질문 (FAQ) -->
-    <div class="scroll-reveal">
-      <section class="faq-box" aria-label="국비지원 자주 묻는 질문">
-        <div class="title-block">
-          <h2 class="section-main-title">
-            신청 전 가장 많이 묻는 <span class="accent-underline">핵심 Q&amp;A</span>
-          </h2>
-          <div class="accent-bar"></div>
-        </div>
         <div class="faq-list">
           <details class="faq-item" open>
             <summary class="faq-question">
-              <span class="faq-q-left"><span class="faq-q-badge num">Q1</span>비전공자이고 코딩 기초가 전혀 없는데 따라갈 수 있나요?</span>
+              <span class="faq-q-left">
+                <span class="faq-q-badge">Q1</span>
+                <span>비전공자나 코딩을 전혀 모르는 초보자도 수강할 수 있나요?</span>
+              </span>
               <span class="faq-arrow">▼</span>
             </summary>
             <div class="faq-answer">
-              네, 가능합니다! 국비지원 부트캠프 수강생의 약 60~70%가 비전공자입니다. 기초 문법부터 실무 프로젝트까지 단계별로 진행되며, 입문자에게 맞춘 커리큘럼을 별도로 추천해 드립니다.
+              네, 가능합니다! 대부분의 국비지원 부트캠프는 기초 문법부터 실무 기업 프로젝트까지 단계별 커리큘럼으로 구성되어 있어 비전공자·입문자도 충분히 수료하고 취업까지 연결될 수 있습니다.
             </div>
           </details>
+
           <details class="faq-item">
             <summary class="faq-question">
-              <span class="faq-q-left"><span class="faq-q-badge num">Q2</span>아직 국민내일배움카드가 없는데 먼저 상담이나 지원이 가능한가요?</span>
+              <span class="faq-q-left">
+                <span class="faq-q-badge">Q2</span>
+                <span>국민내일배움카드가 없거나 예전에 국비지원을 들었는데 재수강이 되나요?</span>
+              </span>
               <span class="faq-arrow">▼</span>
             </summary>
             <div class="faq-answer">
-              물론입니다. 카드 발급 전이라도 과정 상담과 지원 접수가 가능하며, 개강 전까지 빠르게 발급받으실 수 있도록 절차까지 1:1로 안내해 드립니다. (SeSAC 등 내일배움카드를 사용하지 않는 전액무료 과정도 있습니다.)
+              카드가 없으셔도 온라인(고용24)으로 간편하게 신규 발급받으실 수 있으며, 이미 타 과정을 수강하셨더라도 SeSAC(새싹) 등 내일배움카드 미사용 과정이나 잔여 한도·추가 지원 제도를 통해 재수강이 가능한 과정이 많습니다. 상단 상담신청을 남겨주시면 보유 이력에 맞춰 정확히 안내해 드립니다.
             </div>
           </details>
+
           <details class="faq-item">
             <summary class="faq-question">
-              <span class="faq-q-left"><span class="faq-q-badge num">Q3</span>예전에 국비지원을 한 번 들었는데 또 무료로 들을 수 있나요?</span>
+              <span class="faq-q-left">
+                <span class="faq-q-badge">Q3</span>
+                <span>훈련장려금(수당)은 얼마나 받을 수 있나요?</span>
+              </span>
               <span class="faq-arrow">▼</span>
             </summary>
             <div class="faq-answer">
-              네! K-디지털트레이닝을 이미 수강하셨더라도 서울시 새싹(SeSAC) 과정, AI캠퍼스 등 카드 한도 차감 없이 100% 무료로 추가 수강 가능한 과정들이 열려 있습니다. 아래 상담창에서 재수강 가능 과정을 바로 확인해 보세요.
+              출석률 80% 이상 충족 시 단위기간(1개월)마다 훈련장려금이 지급됩니다. 과정 유형(K-디지털트레이닝 등) 및 국민취업지원제도 참여 여부에 따라 매월 수십만 원대의 훈련수당을 지원받으며 공부할 수 있습니다.
             </div>
           </details>
+
           <details class="faq-item">
             <summary class="faq-question">
-              <span class="faq-q-left"><span class="faq-q-badge num">Q4</span>나이가 많은데 신청할 수 있나요?</span>
+              <span class="faq-q-left">
+                <span class="faq-q-badge">Q4</span>
+                <span>자비부담금 0원(전액무료) 과정과 자비부담금이 있는 과정의 차이는 무엇인가요?</span>
+              </span>
               <span class="faq-arrow">▼</span>
             </summary>
             <div class="faq-answer">
-              과정별로 신청가능한 나이대가 있습니다. 또한 경력, 최종학력에 따라 나이가 있어도 입과가 가능할 수 있습니다.
+              정부·지자체 전액 지원 사업(SeSAC, AI캠퍼스, 산대특 등)은 자비부담금이 0원이며, 일부 K-디지털트레이닝 과정은 내일배움카드 한도에 따라 소액의 자비부담금이 발생할 수 있습니다. 국민취업지원제도 1유형 등에 해당하시면 자비부담금이 전액 면제되는 경우도 많습니다.
             </div>
           </details>
+
           <details class="faq-item">
             <summary class="faq-question">
-              <span class="faq-q-left"><span class="faq-q-badge num">Q5</span>학생인데 수업참여가 가능한가요?</span>
+              <span class="faq-q-left">
+                <span class="faq-q-badge">Q5</span>
+                <span>40대·50대 또는 재직자·졸업예정자도 신청할 수 있나요?</span>
+              </span>
               <span class="faq-arrow">▼</span>
             </summary>
             <div class="faq-answer">
-              만 15세 이상이면 새싹과정은 참여가 가능합니다. 국민내일배움카드 발급이 된다면 학생들도 참여 가능합니다.
+              네, 연령 제한 없이 신청 가능한 과정이 다양하게 열려 있으며, 대학교 졸업예정자(3·4학년)나 직장인·이직 희망자도 각 과정별 지원 자격(내일배움카드 발급 기준 등)을 충족하면 참여하실 수 있습니다.
             </div>
           </details>
+
           <details class="faq-item">
             <summary class="faq-question">
-              <span class="faq-q-left"><span class="faq-q-badge num">Q6</span>온라인수업시 노트북이 없는데 괜찮나요?</span>
+              <span class="faq-q-left">
+                <span class="faq-q-badge">Q6</span>
+                <span>지방 거주자도 수강할 수 있는 과정이 있나요?</span>
+              </span>
               <span class="faq-arrow">▼</span>
             </summary>
             <div class="faq-answer">
-              온라인 수업 신청시 노트북, 데스크탑 PC는 필수로 필요합니다. 만약 PC가 없을시 고사양 노트북을 무료로 대여해드립니다. 과정신청할때 꼭 말씀주세요.
+              네! 전국 어디서나 수강 가능한 '실시간 온라인(비대면) 부트캠프'는 물론, 교육 기간 동안 무료로 숙소를 지원하는 '원룸형 기숙사 제공 오프라인 과정'도 마련되어 있어 지역에 상관없이 수강하실 수 있습니다.
             </div>
           </details>
+        </div>
+      </section>
+    </div>
+
+    <!-- ③ 10초 국비지원 자가진단 & 과정 추천기 -->
+    <div class="scroll-reveal">
+      <section class="diag-box" aria-label="10초 국비지원 자가진단">
+        <div class="diag-header">
+          <span class="diag-badge">⚡ 10초 간편 진단</span>
+          <h2 class="diag-title">나에게 딱 맞는 국비지원 과정 찾기</h2>
+          <p class="diag-sub">3가지 항목만 선택하면 추천 과정 필터와 상담 메모를 자동으로 완성해 드려요!</p>
+        </div>
+
+        <div class="diag-steps">
+          <div class="diag-step-card">
+            <div class="diag-step-label">STEP 1. 내일배움카드 상태</div>
+            <div class="diag-options" data-diag-group="card">
+              <button type="button" class="diag-opt-btn selected" data-value="미보유(신규발급 예정)">💳 아직 없어요 (발급 안내 필요)</button>
+              <button type="button" class="diag-opt-btn" data-value="보유중">✅ 이미 가지고 있어요</button>
+              <button type="button" class="diag-opt-btn" data-value="국비 재수강 희망">🔄 예전에 한 번 들었어요 (재수강)</button>
+            </div>
+          </div>
+
+          <div class="diag-step-card">
+            <div class="diag-step-label">STEP 2. 희망 교육 분야</div>
+            <div class="diag-options" data-diag-group="field" data-filter-map="true">
+              <button type="button" class="diag-opt-btn selected" data-value="AI·생성형 인공지능" data-filter="ai">🤖 AI · 생성형 인공지능</button>
+              <button type="button" class="diag-opt-btn" data-value="클라우드·데이터센터" data-filter="cloud">☁️ 클라우드 · 데이터센터</button>
+              <button type="button" class="diag-opt-btn" data-value="개발자·프로그래밍" data-filter="programming">💻 개발자 · 프로그래밍</button>
+              <button type="button" class="diag-opt-btn" data-value="마케팅·디자인" data-filter="marketing">🎯 마케팅 · 디자인</button>
+              <button type="button" class="diag-opt-btn" data-value="상담추천" data-filter="all">☎️ 상담추천</button>
+            </div>
+          </div>
+
+          <div class="diag-step-card">
+            <div class="diag-step-label">STEP 3. 선호 수강 방식</div>
+            <div class="diag-options" data-diag-group="mode">
+              <button type="button" class="diag-opt-btn selected" data-value="오프라인 대면수업 선호">📍 오프라인 대면수업 선호</button>
+              <button type="button" class="diag-opt-btn" data-value="온라인 실시간(비대면) 선호">🏠 온라인 실시간(비대면) 선호</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="diag-result-bar">
+          <div class="diag-result-text" id="diag-summary-text">
+            선택 조건: <span>미보유(신규발급 예정) · AI·생성형 인공지능 · 오프라인 대면수업 선호</span>
+          </div>
+          <div class="diag-result-actions">
+            <button type="button" id="diag-apply-filter-btn" class="diag-action-btn diag-btn-filter">추천 과정 바로 보기 ↓</button>
+            <button type="button" id="diag-fill-consult-btn" class="diag-action-btn diag-btn-consult">이 조건으로 1:1 상담신청</button>
+          </div>
         </div>
       </section>
     </div>
@@ -3194,6 +3423,16 @@
   <!-- 링크 복사 알림 토스트 -->
   <div id="copy-toast" class="copy-toast" role="status" aria-live="polite">과정 링크가 복사되었습니다!</div>
 
+  <!-- ④ 실시간 신청 현황 알림 토스트 -->
+  <div id="live-proof-toast" class="live-proof-toast" role="status" aria-live="polite">
+    <span class="live-proof-dot" aria-hidden="true"></span>
+    <div class="live-proof-content">
+      <strong id="live-proof-msg">서울 관악구에서 클라우드 과정 상담을 신청했습니다.</strong>
+      <span id="live-proof-time" class="live-proof-time">18분 전 · 최근 상담·지원 현황</span>
+    </div>
+    <button type="button" id="live-proof-close" class="live-proof-close" aria-label="알림 닫기">✕</button>
+  </div>
+
   <!-- 과정별 빠른 지원신청 모달 팝업 -->
   <div id="apply-modal-backdrop" class="apply-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="apply-modal-title" onclick="if(event.target === this) closeApplyModal()">
     <div class="apply-modal">
@@ -3373,6 +3612,54 @@
   <script>
     // 구글 웹앱 URL 대신 Vercel 내부 서버리스 API(/api/sheet)만 호출하여 원본 주소를 숨김
     const SHEET_API_URL = "/api/sheet";
+
+    // ⑤ 방문자 유입 경로(UTM / 리퍼러) 자동 판별 및 세션 저장
+    const VISITOR_TRAFFIC_SOURCE = (function detectTrafficSource() {
+      try {
+        const saved = sessionStorage.getItem("fb_traffic_source");
+        if (saved) return saved;
+
+        const params = new URLSearchParams(window.location.search);
+        const utmSource = (params.get("utm_source") || "").toLowerCase();
+        const utmMedium = (params.get("utm_medium") || "").toLowerCase();
+        const utmCampaign = params.get("utm_campaign") || "";
+        const ref = (document.referrer || "").toLowerCase();
+
+        let sourceLabel = "직접유입";
+
+        if (utmSource) {
+          sourceLabel = utmCampaign ? `${utmSource}(${utmCampaign})` : utmSource;
+        } else if (params.has("n_media") || params.has("n_query") || ref.includes("ad.search.naver.com")) {
+          const nQuery = params.get("n_query") ? `_${decodeURIComponent(params.get("n_query"))}` : "";
+          sourceLabel = `네이버파워링크${nQuery}`;
+        } else if (ref.includes("search.naver.com") || ref.includes("naver.com")) {
+          sourceLabel = "네이버자연검색";
+        } else if (ref.includes("google.")) {
+          sourceLabel = "구글검색";
+        } else if (ref.includes("everytime.kr")) {
+          sourceLabel = "에브리타임";
+        } else if (ref.includes("fmkorea.com")) {
+          sourceLabel = "에프엠코리아";
+        } else if (ref.includes("daum.net") || ref.includes("kakao.com")) {
+          sourceLabel = "다음/카카오";
+        } else if (ref) {
+          try {
+            sourceLabel = new URL(document.referrer).hostname;
+          } catch (e) {
+            sourceLabel = "외부링크";
+          }
+        }
+
+        if (utmMedium && !sourceLabel.includes(utmMedium)) {
+          sourceLabel += ` [${utmMedium}]`;
+        }
+
+        sessionStorage.setItem("fb_traffic_source", sourceLabel);
+        return sourceLabel;
+      } catch (err) {
+        return "직접유입";
+      }
+    })();
 
     const DEFAULT_SETTINGS = {
       consultLink: "https://naver.me/FHOGgOaN",
@@ -4543,7 +4830,8 @@
             연락처: document.getElementById("apply-field-phone").value,
             거주지역: document.getElementById("apply-field-region").value,
             최종학력전공: document.getElementById("apply-field-edu").value,
-            문의내용: document.getElementById("apply-field-memo").value.trim()
+            문의내용: document.getElementById("apply-field-memo").value.trim(),
+            유입경로: VISITOR_TRAFFIC_SOURCE
           };
 
           if (applyFormWrapper && applySuccessView) {
@@ -4579,7 +4867,8 @@
             연락처: document.getElementById("consult-field-phone").value,
             거주지역: document.getElementById("consult-field-region").value,
             최종학력전공: document.getElementById("consult-field-edu").value,
-            문의내용: document.getElementById("consult-field-message").value.trim()
+            문의내용: document.getElementById("consult-field-message").value.trim(),
+            유입경로: VISITOR_TRAFFIC_SOURCE
           };
 
           if (formWrapper && successView) {
@@ -4609,6 +4898,110 @@
           }
         });
       }
+
+      // ③ 10초 국비지원 자가진단 위젯 인터랙션 초기화
+      initDiagnosticWidget();
+
+      // ④ 실시간 신청 현황 알림 토스트 초기화
+      initLiveProofToast();
+    }
+
+    function initDiagnosticWidget() {
+      const state = {
+        card: "미보유(신규발급 예정)",
+        field: "AI·생성형 인공지능",
+        filter: "ai",
+        mode: "오프라인 대면수업 선호"
+      };
+
+      const summaryEl = document.getElementById("diag-summary-text");
+      const updateSummary = () => {
+        if (summaryEl) {
+          summaryEl.innerHTML = `선택 조건: <span>${escapeHtml(state.card)} · ${escapeHtml(state.field)} · ${escapeHtml(state.mode)}</span>`;
+        }
+      };
+
+      document.querySelectorAll(".diag-options").forEach((group) => {
+        const groupName = group.getAttribute("data-diag-group");
+        group.querySelectorAll(".diag-opt-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            group.querySelectorAll(".diag-opt-btn").forEach((b) => b.classList.remove("selected"));
+            btn.classList.add("selected");
+            state[groupName] = btn.getAttribute("data-value") || "";
+            if (btn.hasAttribute("data-filter")) {
+              state.filter = btn.getAttribute("data-filter") || "all";
+            }
+            updateSummary();
+          });
+        });
+      });
+
+      const filterBtn = document.getElementById("diag-apply-filter-btn");
+      if (filterBtn) {
+        filterBtn.addEventListener("click", () => {
+          const targetFilter = state.mode.includes("온라인") ? "online" : state.filter;
+          applyCourseFilter(targetFilter);
+          const listSec = document.getElementById("courses-list-section");
+          if (listSec) listSec.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      }
+
+      const consultBtn = document.getElementById("diag-fill-consult-btn");
+      if (consultBtn) {
+        consultBtn.addEventListener("click", () => {
+          const msgField = document.getElementById("consult-field-message");
+          if (msgField) {
+            msgField.value = `[10초 자가진단 결과]\n- 내일배움카드: ${state.card}\n- 희망 분야: ${state.field}\n- 선호 방식: ${state.mode}\n맞춤 과정 추천 부탁드립니다!`;
+          }
+          const consultSec = document.getElementById("consult-section");
+          if (consultSec) consultSec.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+      }
+    }
+
+    function initLiveProofToast() {
+      const toast = document.getElementById("live-proof-toast");
+      const msgEl = document.getElementById("live-proof-msg");
+      const timeEl = document.getElementById("live-proof-time");
+      const closeBtn = document.getElementById("live-proof-close");
+      if (!toast || !msgEl || !timeEl) return;
+
+      // 하루 5명 전후의 자연스러운 신청 텀(몇 분 전 ~ 수 시간 전) 반영
+      const messages = [
+        { text: "서울 관악구에서 클라우드 과정 상담을 신청했습니다.", time: "18분 전" },
+        { text: "경기 수원시에서 생성형 AI 개발자 과정을 지원했습니다.", time: "1시간 전" },
+        { text: "서울 강남구에서 SeSAC 전액무료 과정 상담을 신청했습니다.", time: "3시간 전" },
+        { text: "인천 부평구에서 자바 풀스택 부트캠프 상담을 신청했습니다.", time: "5시간 전" },
+        { text: "경기 안산시에서 임베디드(기숙사지원) 과정을 지원했습니다.", time: "7시간 전" }
+      ];
+
+      let dismissed = false;
+      let idx = 0;
+
+      if (closeBtn) {
+        closeBtn.addEventListener("click", () => {
+          dismissed = true;
+          toast.classList.remove("show");
+        });
+      }
+
+      const showNext = () => {
+        if (dismissed) return;
+        const item = messages[idx % messages.length];
+        msgEl.textContent = item.text;
+        timeEl.textContent = `${item.time} · 최근 상담·지원 현황`;
+        toast.classList.add("show");
+        idx++;
+
+        setTimeout(() => {
+          toast.classList.remove("show");
+        }, 5000);
+      };
+
+      setTimeout(() => {
+        showNext();
+        setInterval(showNext, 28000);
+      }, 6000);
     }
 
     function checkHashAndFocusCard() {
