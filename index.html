@@ -28,6 +28,75 @@
   <meta name="naver-site-verification" content="ecc2fba532f8952ef4747a0b3bb770b51a0be161" />
   <meta name="google-site-verification" content="CRO9xXFPFT4AMEA7xjC0nglD4ijjQ-lXjn14ipsyY0w" />
 
+  <!-- 네이버·구글 검색엔진 상위 노출용 JSON-LD 구조화 데이터 (WebSite + FAQPage) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "국비지원 부트캠프 모아보기",
+        "alternateName": "free-bootcamp",
+        "url": "https://www.free-bootcamp.co.kr/",
+        "description": "전액무료 국비지원 부트캠프, K-디지털트레이닝, SeSAC, AI캠퍼스, 클라우드, 자바 개발자 교육 과정을 한눈에 비교하고 신청할 수 있는 안내 플랫폼"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "비전공자나 코딩을 전혀 모르는 초보자도 수강할 수 있나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "네, 가능합니다. 대부분의 국비지원 부트캠프는 기초 문법부터 실무 기업 프로젝트까지 단계별 커리큘럼으로 구성되어 있어 비전공자·입문자도 충분히 수료하고 취업까지 연결될 수 있습니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "국민내일배움카드가 없거나 예전에 국비지원을 들었는데 재수강이 되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "카드가 없으셔도 온라인(고용24)으로 간편하게 신규 발급받으실 수 있으며, 이미 타 과정을 수강하셨더라도 SeSAC(새싹) 등 내일배움카드 미사용 과정이나 잔여 한도·추가 지원 제도를 통해 재수강이 가능한 과정이 많습니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "훈련장려금(수당)은 얼마나 받을 수 있나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "출석률 80% 이상 충족 시 단위기간(1개월)마다 훈련장려금이 지급됩니다. 과정 유형(K-디지털트레이닝 등) 및 국민취업지원제도 참여 여부에 따라 매월 수십만 원대의 훈련수당을 지원받으며 공부할 수 있습니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "자비부담금 0원(전액무료) 과정과 자비부담금이 있는 과정의 차이는 무엇인가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "정부·지자체 전액 지원 사업(SeSAC, AI캠퍼스, 산대특 등)은 자비부담금이 0원이며, 일부 K-디지털트레이닝 과정은 내일배움카드 한도에 따라 소액의 자비부담금이 발생할 수 있습니다. 국민취업지원제도 1유형 등에 해당하시면 자비부담금이 전액 면제되는 경우도 많습니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "40대·50대 또는 재직자·졸업예정자도 신청할 수 있나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "네, 연령 제한 없이 신청 가능한 과정이 다양하게 열려 있으며, 대학교 졸업예정자(3·4학년)나 직장인·이직 희망자도 각 과정별 지원 자격(내일배움카드 발급 기준 등)을 충족하면 참여하실 수 있습니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "지방 거주자도 수강할 수 있는 과정이 있나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "네! 전국 어디서나 수강 가능한 실시간 온라인(비대면) 부트캠프는 물론, 교육 기간 동안 무료로 숙소를 지원하는 원룸형 기숙사 제공 오프라인 과정도 마련되어 있어 지역에 상관없이 수강하실 수 있습니다."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
   <!-- Vercel Web Analytics -->
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -1386,9 +1455,14 @@
       transition: all 0.18s ease;
     }
 
-    .consult-submit-btn:hover {
+    .consult-submit-btn:hover:not(:disabled) {
       background: #6D28D9;
       transform: translateY(-1px);
+    }
+
+    .consult-submit-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
     }
 
     /* 낙관적 UI 완료 메시지 화면 */
@@ -1670,9 +1744,14 @@
       transition: all 0.18s ease;
     }
 
-    .apply-form-submit-btn:hover {
+    .apply-form-submit-btn:hover:not(:disabled) {
       background: #047857;
       transform: translateY(-1px);
+    }
+
+    .apply-form-submit-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
     }
 
     .apply-success-view {
@@ -3261,7 +3340,7 @@
                 </button>
               </div>
 
-              <button type="submit" class="consult-submit-btn">
+              <button type="submit" id="consult-submit-btn" class="consult-submit-btn">
                 무료상담신청하기
               </button>
             </form>
@@ -3423,12 +3502,12 @@
   <!-- 링크 복사 알림 토스트 -->
   <div id="copy-toast" class="copy-toast" role="status" aria-live="polite">과정 링크가 복사되었습니다!</div>
 
-  <!-- ④ 실시간 신청 현황 알림 토스트 -->
+  <!-- ④ 하단 좌측 안내 알림 토스트 -->
   <div id="live-proof-toast" class="live-proof-toast" role="status" aria-live="polite">
     <span class="live-proof-dot" aria-hidden="true"></span>
     <div class="live-proof-content">
-      <strong id="live-proof-msg">서울 관악구에서 클라우드 과정 상담을 신청했습니다.</strong>
-      <span id="live-proof-time" class="live-proof-time">18분 전 · 최근 상담·지원 현황</span>
+      <strong id="live-proof-msg">국비지원 부트캠프 정원 마감 임박</strong>
+      <span id="live-proof-time" class="live-proof-time">국비지원 부트캠프 모아보기 안내</span>
     </div>
     <button type="button" id="live-proof-close" class="live-proof-close" aria-label="알림 닫기">✕</button>
   </div>
@@ -3573,7 +3652,7 @@
               </button>
             </div>
 
-            <button type="submit" class="apply-form-submit-btn">
+            <button type="submit" id="apply-form-submit-btn" class="apply-form-submit-btn">
               지원신청 완료하기
             </button>
           </form>
@@ -3666,121 +3745,6 @@
       managerName: "이종우"
     };
 
-    const FALLBACK_COURSES = [
-      {
-        "기관명칭": "교육기관",
-        "기관명": "한국정보교육원",
-        "과정명": "현업에서 바로 통하는 자바 풀스택 & 생성형AI 서비스개발 기업 프로젝트 완성(7기수)",
-        "개강일": "2026년 11월 09일",
-        "교육장소": "서울 신림(당곡역)",
-        "교육방식": "오프라인 대면수업",
-        "교육유형": "K-디지털트레이닝",
-        "교육비용": "9,493,000원",
-        "자비부담금": "400,000원",
-        "상세링크": "https://k-edu-ten.vercel.app/",
-        "지원링크": "https://naver.me/5imEQFuO",
-        "상단요약": "K-디지털트레이닝 · 오프라인 대면수업"
-      },
-      {
-        "기관명칭": "주관기관",
-        "기관명": "kt cloud",
-        "과정명": "AI 데이터센터 인프라 엔지니어 양성과정(1기수)",
-        "개강일": "2026년 11월 11일",
-        "교육장소": "서울 강남(강남역)",
-        "교육방식": "오프라인 대면수업",
-        "교육유형": "AI캠퍼스",
-        "교육비용": "17,424,000원",
-        "자비부담금": "0원(전액무료)",
-        "상세링크": "https://ktcloud-aicampus.vercel.app/",
-        "지원링크": "https://naver.me/xaT1r6l5",
-        "상단요약": "AI캠퍼스 · 오프라인 대면수업"
-      },
-      {
-        "기관명칭": "주관기관",
-        "기관명": "메가존클라우드 x SeSAC",
-        "과정명": "Enterprise AI Cloud MSP 엔지니어 양성과정",
-        "개강일": "2026년 12월 07일",
-        "교육장소": "서울 영등포(문래역)",
-        "교육방식": "오프라인 대면수업",
-        "교육유형": "SeSAC 교육(국민내일배움카드 미사용)",
-        "교육비용": "0원(서울시 지원)",
-        "자비부담금": "0원",
-        "상세링크": "https://sesac-cloud.vercel.app/",
-        "지원링크": "https://naver.me/x525CcnX",
-        "상단요약": "SeSAC 교육(국민내일배움카드 미사용) · 오프라인 대면수업"
-      },
-      {
-        "기관명칭": "주관기관",
-        "기관명": "SM UNIVERSE",
-        "과정명": "SM유니버스 생성형 AI코딩 기반 엔터테인먼트 플랫폼 엔지니어 양성과정(15기수)",
-        "개강일": "2026년 12월 10일",
-        "교육장소": "서울 금천구(가산디지털단지역)",
-        "교육방식": "오프라인 대면수업",
-        "교육유형": "K-디지털트레이닝",
-        "교육비용": "18,876,000원",
-        "자비부담금": "600,000원",
-        "상세링크": "https://smu-it.vercel.app/",
-        "지원링크": "https://naver.me/5fdupQsq",
-        "상단요약": "K-디지털트레이닝 · 오프라인 대면수업"
-      },
-      {
-        "기관명칭": "교육기관",
-        "기관명": "한국정보교육원",
-        "과정명": "현업에서 바로 통하는 자바 풀스택 & 생성형AI 서비스개발 기업 프로젝트 완성(8기수)",
-        "개강일": "2026년 12월 21일",
-        "교육장소": "서울 신림(당곡역)",
-        "교육방식": "오프라인 대면수업",
-        "교육유형": "K-디지털트레이닝",
-        "교육비용": "9,493,000원",
-        "자비부담금": "400,000원",
-        "상세링크": "https://k-edu-ten.vercel.app/",
-        "지원링크": "https://naver.me/5imEQFuO",
-        "상단요약": "K-디지털트레이닝 · 오프라인 대면수업"
-      },
-      {
-        "기관명칭": "주관기관",
-        "기관명": "한국직업능력교육원 안산캠퍼스",
-        "과정명": "AI사물인터넷 MCU기반 (STM32, ESP32) 임베디드 펌웨어 전문가 양성 과정",
-        "개강일": "2026년 12월 21일",
-        "교육장소": "경기도 안산시(4호선 중앙역)",
-        "교육방식": "오프라인 대면수업(기숙사제공)",
-        "교육유형": "K-디지털트레이닝",
-        "교육비용": "9,151,250원",
-        "자비부담금": "400,000원",
-        "상세링크": "https://ai-iot-embedded-jh.vercel.app/",
-        "지원링크": "https://naver.me/Fuzw9Srr",
-        "상단요약": "원룸형기숙사 · K-디지털트레이닝 · 오프라인 대면수업"
-      },
-      {
-        "기관명칭": "주관기관",
-        "기관명": "kt cloud",
-        "과정명": "AI 데이터센터 인프라 엔지니어 양성과정(2기수)",
-        "개강일": "2026년 12월 29일",
-        "교육장소": "서울 강남(강남역)",
-        "교육방식": "오프라인 대면수업",
-        "교육유형": "AI캠퍼스",
-        "교육비용": "17,424,000원",
-        "자비부담금": "0원(전액무료)",
-        "상세링크": "https://ktcloud-aicampus.vercel.app/",
-        "지원링크": "https://naver.me/xaT1r6l5",
-        "상단요약": "AI캠퍼스 · 오프라인 대면수업"
-      },
-      {
-        "기관명칭": "주관기관",
-        "기관명": "kt cloud",
-        "과정명": "클라우드 인프라 과정(7기수)",
-        "개강일": "2027년 01월 12일",
-        "교육장소": "온라인수업",
-        "교육방식": "실시간 비대면 교육",
-        "교육유형": "K-디지털트레이닝",
-        "교육비용": "19,166,400원",
-        "자비부담금": "600,000원",
-        "상세링크": "https://ktcloud-infra-jw.vercel.app",
-        "지원링크": "https://naver.me/x2Y4d0IL",
-        "상단요약": "K-디지털트레이닝 · 실시간 비대면 교육"
-      }
-    ];
-
     const ICONS = {
       org: '<svg class="spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/></svg>',
       calendar: '<svg class="spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
@@ -3862,13 +3826,23 @@
       }
     }
 
+    let isApplySubmitting = false;
+    let isConsultSubmitting = false;
+
     function openApplyModal(courseTitle, orgName, startDate) {
       const backdrop = document.getElementById("apply-modal-backdrop");
       const formWrapper = document.getElementById("apply-form-wrapper");
       const successView = document.getElementById("apply-success-view");
       const applyForm = document.getElementById("sheet-apply-form");
+      const submitBtn = document.getElementById("apply-form-submit-btn");
 
       if (!backdrop) return;
+
+      isApplySubmitting = false;
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "지원신청 완료하기";
+      }
 
       if (applyForm) applyForm.reset();
       refreshCaptcha("apply");
@@ -4698,6 +4672,65 @@
       }
     }
 
+    function showLoadErrorState() {
+      const ongoingContainer = document.getElementById("ongoing-list-container");
+      const quickListContainer = document.getElementById("ongoing-quick-list");
+      const quickListCount = document.getElementById("ongoing-quick-list-count");
+      const courseContainer = document.getElementById("course-list-container");
+      const visibleCount = document.getElementById("visible-course-count");
+
+      ongoingCourseCount = 0;
+
+      const errorBannerHtml = `
+        <div class="loading-state" role="status" aria-live="polite" style="gap: 14px; padding: 38px 20px;">
+          <div class="loading-spinner" aria-hidden="true"></div>
+          <div style="display: flex; flex-direction: column; gap: 6px; align-items: center;">
+            <span style="font-size: 15.5px; font-weight: 800; color: var(--text);">과정 로드중입니다... (일시적인 연동 지연)</span>
+            <span style="font-size: 13.5px; font-weight: 600; color: var(--text-muted); word-break: keep-all;">
+              과정 목록을 불러오지 못했습니다. 아래 상담신청을 남겨주시면 나에게 맞는 과정을 바로 안내해 드립니다!
+            </span>
+          </div>
+          <button
+            type="button"
+            onclick="document.getElementById('consult-section')?.scrollIntoView({ behavior: 'smooth', block: 'center' })"
+            style="margin-top: 4px; padding: 11px 20px; border-radius: 10px; border: none; background: var(--c-violet); color: #FFFFFF; font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 12px rgba(124, 58, 237, 0.25);"
+          >
+            나에게 맞는 과정 상담신청 바로가기 ↓
+          </button>
+        </div>
+      `;
+
+      if (ongoingContainer) {
+        ongoingContainer.classList.add("is-loading");
+        ongoingContainer.style.transform = "translate3d(0, 0, 0)";
+        ongoingContainer.innerHTML = errorBannerHtml;
+      }
+
+      if (quickListCount) quickListCount.textContent = "연동 지연";
+
+      if (quickListContainer) {
+        quickListContainer.innerHTML = `
+          <div class="loading-state loading-inline" role="status" aria-live="polite" style="gap: 12px;">
+            <div class="loading-spinner" aria-hidden="true"></div>
+            <span>과정 로드중입니다... 과정 업로드 지연 시 하단 <strong>나에게 맞는 과정 상담신청</strong>을 이용해 주세요.</span>
+            <button
+              type="button"
+              onclick="document.getElementById('consult-section')?.scrollIntoView({ behavior: 'smooth', block: 'center' })"
+              style="padding: 9px 16px; border-radius: 9px; border: none; background: var(--c-violet); color: #FFFFFF; font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer;"
+            >
+              상담신청 바로가기 ↓
+            </button>
+          </div>
+        `;
+      }
+
+      if (visibleCount) visibleCount.textContent = "0";
+
+      if (courseContainer) {
+        courseContainer.innerHTML = errorBannerHtml;
+      }
+    }
+
     function initInteractiveUI() {
       const heroConsultBtn = document.getElementById("hero-quick-consult-btn");
       if (heroConsultBtn) {
@@ -4820,8 +4853,16 @@
       if (sheetApplyForm) {
         sheetApplyForm.addEventListener("submit", (e) => {
           e.preventDefault();
+          if (isApplySubmitting) return;
 
           if (!validateCaptcha("apply")) return;
+
+          isApplySubmitting = true;
+          const submitBtn = document.getElementById("apply-form-submit-btn");
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = "접수 중...";
+          }
 
           const payload = {
             과정명: document.getElementById("apply-field-course").value,
@@ -4843,9 +4884,17 @@
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(payload)
-          }).catch((err) => {
-            console.error("스프레드시트 지원접수 전송 오류:", err);
-          });
+          })
+            .catch((err) => {
+              console.error("스프레드시트 지원접수 전송 오류:", err);
+            })
+            .finally(() => {
+              isApplySubmitting = false;
+              if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.textContent = "지원신청 완료하기";
+              }
+            });
         });
       }
 
@@ -4857,8 +4906,16 @@
       if (consultForm) {
         consultForm.addEventListener("submit", (e) => {
           e.preventDefault();
+          if (isConsultSubmitting) return;
 
           if (!validateCaptcha("consult")) return;
+
+          isConsultSubmitting = true;
+          const submitBtn = document.getElementById("consult-submit-btn");
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = "접수 중...";
+          }
 
           const payload = {
             과정명: document.getElementById("consult-field-category").value,
@@ -4880,9 +4937,17 @@
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(payload)
-          }).catch((err) => {
-            console.error("스프레드시트 상담신청 전송 오류:", err);
-          });
+          })
+            .catch((err) => {
+              console.error("스프레드시트 상담신청 전송 오류:", err);
+            })
+            .finally(() => {
+              isConsultSubmitting = false;
+              if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.textContent = "무료상담신청하기";
+              }
+            });
 
           consultForm.reset();
           refreshCaptcha("consult");
@@ -4966,17 +5031,8 @@
       const closeBtn = document.getElementById("live-proof-close");
       if (!toast || !msgEl || !timeEl) return;
 
-      // 하루 5명 전후의 자연스러운 신청 텀(몇 분 전 ~ 수 시간 전) 반영
-      const messages = [
-        { text: "서울 관악구에서 클라우드 과정 상담을 신청했습니다.", time: "18분 전" },
-        { text: "경기 수원시에서 생성형 AI 개발자 과정을 지원했습니다.", time: "1시간 전" },
-        { text: "서울 강남구에서 SeSAC 전액무료 과정 상담을 신청했습니다.", time: "3시간 전" },
-        { text: "인천 부평구에서 자바 풀스택 부트캠프 상담을 신청했습니다.", time: "5시간 전" },
-        { text: "경기 안산시에서 임베디드(기숙사지원) 과정을 지원했습니다.", time: "7시간 전" }
-      ];
-
       let dismissed = false;
-      let idx = 0;
+      let hideTimer = null;
 
       if (closeBtn) {
         closeBtn.addEventListener("click", () => {
@@ -4985,23 +5041,28 @@
         });
       }
 
-      const showNext = () => {
+      const showNotice = (message, subText) => {
         if (dismissed) return;
-        const item = messages[idx % messages.length];
-        msgEl.textContent = item.text;
-        timeEl.textContent = `${item.time} · 최근 상담·지원 현황`;
-        toast.classList.add("show");
-        idx++;
+        if (hideTimer) clearTimeout(hideTimer);
 
-        setTimeout(() => {
+        msgEl.textContent = message;
+        timeEl.textContent = subText;
+        toast.classList.add("show");
+
+        hideTimer = setTimeout(() => {
           toast.classList.remove("show");
-        }, 5000);
+        }, 6000);
       };
 
+      // 접속 후 20초 뒤 1차 안내 알림
       setTimeout(() => {
-        showNext();
-        setInterval(showNext, 28000);
-      }, 6000);
+        showNotice("국비지원 부트캠프 정원 마감 임박", "선착순 모집 과정 안내");
+
+        // 1차 알림 노출 후 40초 뒤(접속 기준 60초 뒤) 2차 안내 알림
+        setTimeout(() => {
+          showNotice("상담신청시 친절하게 상담도와드립니다", "1:1 맞춤 국비지원 안내");
+        }, 40000);
+      }, 20000);
     }
 
     function checkHashAndFocusCard() {
@@ -5020,9 +5081,8 @@
       initOngoingSliderControls();
 
       if (!SHEET_API_URL || SHEET_API_URL.includes("여기에_웹앱_URL")) {
-        applySiteSettings(DEFAULT_SETTINGS, FALLBACK_COURSES);
-        renderCourses(FALLBACK_COURSES);
-        checkHashAndFocusCard();
+        applySiteSettings(DEFAULT_SETTINGS, []);
+        showLoadErrorState();
         return;
       }
 
@@ -5038,10 +5098,9 @@
         renderCourses(courses);
         checkHashAndFocusCard();
       } catch (error) {
-        console.error("구글 시트 연동 실패, 기본 데이터를 표시합니다:", error);
-        applySiteSettings(DEFAULT_SETTINGS, FALLBACK_COURSES);
-        renderCourses(FALLBACK_COURSES);
-        checkHashAndFocusCard();
+        console.error("구글 시트 연동 실패:", error);
+        applySiteSettings(DEFAULT_SETTINGS, []);
+        showLoadErrorState();
       }
     }
 
